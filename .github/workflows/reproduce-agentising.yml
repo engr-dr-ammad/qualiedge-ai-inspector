@@ -1,0 +1,55 @@
+name: Reproduce agentising paper results
+
+# Independent check: on a fresh GitHub-hosted runner, check out the exact commit
+# cited in the paper (be6f7bc), download the datasets, rerun the experiments and
+# compare the outputs with the result files committed at that commit.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/reproduce-agentising.yml"
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: be6f7bc5d80260a016c452f56eb220733ef2b583
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned packages
+        working-directory: research/agentising-check-layer
+        run: pip install -r requirements.txt
+      - name: Keep the committed results for comparison
+        working-directory: research/agentising-check-layer
+        run: cp results.json /tmp/paper_results.json && cp results_comb.json /tmp/paper_results_comb.json
+      - name: Download data and rerun everything
+        working-directory: research/agentising-check-layer
+        run: ./reproduce.sh | tee reproduce_log.txt
+      - name: Compare with the results reported in the paper
+        working-directory: research/agentising-check-layer
+        run: |
+          python3 - <<'EOF'
+          import json, math
+          def walk(a, b, path=""):
+              if isinstance(a, dict):
+                  assert a.keys() == b.keys(), path
+                  for k in a: walk(a[k], b[k], f"{path}/{k}")
+              elif isinstance(a, list):
+                  assert len(a) == len(b), path
+                  for i, (x, y) in enumerate(zip(a, b)): walk(x, y, f"{path}[{i}]")
+              elif isinstance(a, float) and isinstance(b, float):
+                  assert (math.isnan(a) and math.isnan(b)) or abs(a - b) <= 1e-9, f"{path}: {a} vs {b}"
+              else:
+                  assert a == b, f"{path}: {a} vs {b}"
+          for new, old in [("results.json", "/tmp/paper_results.json"), ("results_comb.json", "/tmp/paper_results_comb.json")]:
+              walk(json.load(open(new)), json.load(open(old)))
+              print(f"{new}: matches the paper (tolerance 1e-9)")
+          EOF
+          cmp results.json /tmp/paper_results.json && cmp results_comb.json /tmp/paper_results_comb.json && echo "Byte-identical to the committed results" || echo "Numerically identical; bytes differ"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reproduction-log
+          path: research/agentising-check-layer/reproduce_log.txt
