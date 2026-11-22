@@ -1,0 +1,12 @@
+milling/random/raw               lim_det=0.142  lim_fa=0.016  ai_det=0.231  ai_fa=0.009  both_det=0.239  both_fa=0.018
+milling/random/physics           lim_det=0.142  lim_fa=0.016  ai_det=0.284  ai_fa=0.009  both_det=0.299  both_fa=0.017
+milling/time-ordered/raw         lim_det=0.083  lim_fa=0.008  ai_det=0.036  ai_fa=0.000  both_det=0.095  both_fa=0.008
+milling/time-ordered/physics     lim_det=0.083  lim_fa=0.008  ai_det=0.155  ai_fa=0.014  both_det=0.202  both_fa=0.020
+hydraulic/random                 lim_fa=0.014  ai_fa=0.014  both_fa=0.014  cooler_lim=1.000  cooler_ai=1.000
+hydraulic/time-ordered           lim_fa=0.000  ai_fa=0.000  both_fa=0.000  cooler_lim=1.000  cooler_ai=1.000
+turbofan/same engines            warned_ai=30  lead_ai=76.000  early_ai=0  warned_lim=30  lead_lim=76.000  early_lim=1
+turbofan/same engines/10 splits  warned_ai_min=30  lead_ai_min=55.500  lead_ai_max=75.500  early_ai_max=0  lead_lim_min=53.000  lead_lim_max=68.500  early_lim_max=2
+turbofan/separate engines        warned_ai=30  lead_ai=65.500  early_ai=0  warned_lim=30  lead_lim=56.500  early_lim=0
+turbofan/separate engines/10 splits warned_ai_min=30  lead_ai_min=50.500  lead_ai_max=66.000  early_ai_max=0  lead_lim_min=39.500  lead_lim_max=68.000  early_lim_max=0
+pump/test from 400               events=33  caught_ai=27  caught_lim=30  ai_fa=0.096  lim_fa=0.281
+pump/test from 410               events=33  caught_ai=27  caught_lim=30  ai_fa=0.098  lim_fa=0.284

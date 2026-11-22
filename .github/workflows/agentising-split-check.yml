@@ -1,0 +1,34 @@
+name: Agentising split-sensitivity check
+
+# Reruns leakage_check.py on a fresh runner and compares with the committed results.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "research/agentising-check-layer/leakage_check.py"
+      - ".github/workflows/agentising-split-check.yml"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - working-directory: research/agentising-check-layer
+        run: pip install -r requirements.txt && ./fetch_data.sh
+      - working-directory: research/agentising-check-layer
+        run: |
+          cp leakage_results.json /tmp/committed.json
+          python3 leakage_check.py
+          python3 - <<'PY'
+          import json, math
+          a = json.load(open("leakage_results.json")); b = json.load(open("/tmp/committed.json"))
+          assert a.keys() == b.keys()
+          for k in a:
+              for m in a[k]:
+                  x, y = a[k][m], b[k][m]
+                  assert abs(x - y) <= 1e-9, f"{k}/{m}: {x} vs {y}"
+          print("split-sensitivity results match the committed file")
+          PY

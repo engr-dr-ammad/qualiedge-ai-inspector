@@ -1,0 +1,96 @@
+{
+ "milling/random/raw": {
+  "lim_det": 0.1417910447761194,
+  "lim_fa": 0.01577858251422659,
+  "ai_det": 0.23134328358208955,
+  "ai_fa": 0.009053285049146405,
+  "both_det": 0.23880597014925373,
+  "both_fa": 0.018365235385411276
+ },
+ "milling/random/physics": {
+  "lim_det": 0.1417910447761194,
+  "lim_fa": 0.01577858251422659,
+  "ai_det": 0.2835820895522388,
+  "ai_fa": 0.008535954474909468,
+  "both_det": 0.29850746268656714,
+  "both_fa": 0.0173305742369374
+ },
+ "milling/time-ordered/raw": {
+  "lim_det": 0.08333333333333333,
+  "lim_fa": 0.007660878447395302,
+  "ai_det": 0.03571428571428571,
+  "ai_fa": 0.0002553626149131767,
+  "both_det": 0.09523809523809523,
+  "both_fa": 0.007660878447395302
+ },
+ "milling/time-ordered/physics": {
+  "lim_det": 0.08333333333333333,
+  "lim_fa": 0.007660878447395302,
+  "ai_det": 0.15476190476190477,
+  "ai_fa": 0.013789581205311542,
+  "both_det": 0.20238095238095238,
+  "both_fa": 0.020429009193054137
+ },
+ "hydraulic/random": {
+  "lim_fa": 0.0136986301369863,
+  "ai_fa": 0.0136986301369863,
+  "both_fa": 0.0136986301369863,
+  "cooler_lim": 1.0,
+  "cooler_ai": 1.0
+ },
+ "hydraulic/time-ordered": {
+  "lim_fa": 0.0,
+  "ai_fa": 0.0,
+  "both_fa": 0.0,
+  "cooler_lim": 1.0,
+  "cooler_ai": 1.0
+ },
+ "turbofan/same engines": {
+  "warned_ai": 30,
+  "lead_ai": 76.0,
+  "early_ai": 0,
+  "warned_lim": 30,
+  "lead_lim": 76.0,
+  "early_lim": 1
+ },
+ "turbofan/same engines/10 splits": {
+  "warned_ai_min": 30,
+  "lead_ai_min": 55.5,
+  "lead_ai_max": 75.5,
+  "early_ai_max": 0,
+  "lead_lim_min": 53.0,
+  "lead_lim_max": 68.5,
+  "early_lim_max": 2
+ },
+ "turbofan/separate engines": {
+  "warned_ai": 30,
+  "lead_ai": 65.5,
+  "early_ai": 0,
+  "warned_lim": 30,
+  "lead_lim": 56.5,
+  "early_lim": 0
+ },
+ "turbofan/separate engines/10 splits": {
+  "warned_ai_min": 30,
+  "lead_ai_min": 50.5,
+  "lead_ai_max": 66.0,
+  "early_ai_max": 0,
+  "lead_lim_min": 39.5,
+  "lead_lim_max": 68.0,
+  "early_lim_max": 0
+ },
+ "pump/test from 400": {
+  "events": 33,
+  "caught_ai": 27,
+  "caught_lim": 30,
+  "ai_fa": 0.09564164648910412,
+  "lim_fa": 0.2807785434904079
+ },
+ "pump/test from 410": {
+  "events": 33,
+  "caught_ai": 27,
+  "caught_lim": 30,
+  "ai_fa": 0.0983858570330515,
+  "lim_fa": 0.28353189853958494
+ }
+}

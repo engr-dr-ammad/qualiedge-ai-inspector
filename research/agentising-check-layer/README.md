@@ -42,3 +42,27 @@ pip install -r requirements.txt
 The datasets are not redistributed here; please cite the original authors.
 
 Tested with Python 3, numpy 2.5.3, pandas 3.0.5, scikit-learn 1.9.1 and matplotlib 3.11.2.
+
+## Split-sensitivity check
+
+`leakage_check.py` reruns four of the machines with stricter data splits:
+
+- **Milling:** time-ordered rows instead of a random split.
+- **Hydraulic rig:** time-ordered healthy cycles instead of a random split.
+- **Turbofan:** threshold calibrated on 20 separate engines, plus a spread over 10 random engine splits.
+- **Pump test bed:** a 10-sample gap between commissioning and test data.
+
+The chemical plant already uses separate simulation runs for each step, so it is not rerun.
+
+Results are in `leakage_results.json` and `leakage_log.txt`. The paper reports both versions. The stricter splits lower the milling detection rates and the turbofan warning lead. The other two machines barely change.
+
+## AI assistance
+
+The concept, the choice of research question and the final decisions are Ammad Aslam's. Claude (Anthropic) was used throughout:
+
+- writing the experiment code;
+- running the experiments;
+- the literature and patent search;
+- drafting and editing the paper text and figures.
+
+The commits made with Claude carry a `Co-Authored-By` line. They were kept on purpose as a record of that use.
