@@ -437,6 +437,9 @@ env = [f"python {sys.version.split()[0]}"] + [f"{p} {md.version(p)}" for p in
        ("torch", "torchvision", "faiss-cpu", "numpy", "scikit-learn", "pillow")]
 open(OUT / "environment.txt", "w").write("\n".join(env) + "\n")
 # print the compact JSON to the job log, because artifacts cannot always be downloaded
+# chunked, because GitHub truncates very long log lines
+blob = json.dumps(result, separators=(",", ":"))
 print("===FEASIBILITY_JSON_BEGIN===")
-print(json.dumps(result, separators=(",", ":")))
+for i in range(0, len(blob), 4000):
+    print("JSON|" + blob[i:i + 4000])
 print("===FEASIBILITY_JSON_END===")

@@ -1,0 +1,227 @@
+# Feasibility run 2 summary (protocol draft 0.3, development and calibration data only)
+# GitHub Actions run 46128620944, commit 13d93d3, 28 Nov 2026. Copied from the job log.
+# VisA_20220922.tar sha256: 2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362
+# Policy columns use the simulated reviewer with sensitivity 0.90 / specificity 0.95; P3 uses monitor M1.
+# The single-line JSON at the end of the job log was cut by GitHub's log line limit; full JSON is in the run artifact.
+
+categories: 12  images: 10821  manifest sha256: ef881d50de25c1e879581dab96d9ed3af6a822d83e5433dd6ebed571bf9b27f2
+
+Downloading: "https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth" to /home/runner/.cache/torch/hub/checkpoints/wide_resnet50_2-95faca4d.pth
+
+[candle] memory=600 calib=100 dev_norm=100 dev_anom=30
+  dev AUROC=0.9333  weak=False  t_rej=1.8988  L=105  h1=8.0 h2=8.0  masks=30/30
+  S0   FR=0.01 rec=0.4333 reference              maskLost=0.0 | M1 fa=0.07 det=None d=None | M2 fa=0.485 det=None d=None | esc P1=0.346 P3=0.322 P4u=0.4 | FR P1=0.0147 P3=0.0135 held=0.0008 rev P1=0.0952 P3=0.0952
+  I055 FR=0.98 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.005 det=0.995 d=0.0 | M2 fa=0.155 det=0.845 d=2.0 | esc P1=0.066 P3=0.083 P4u=0.083 | FR P1=0.6961 P3=0.0068 held=0.634 rev P1=0.0629 P3=0.0952
+  I070 FR=0.03 rec=0.6333 no material effect     maskLost=0.0 | M1 fa=0.005 det=0.995 d=0.0 | M2 fa=0.17 det=0.83 d=3.0 | esc P1=0.315 P3=0.329 P4u=0.329 | FR P1=0.0278 P3=0.0076 held=0.0363 rev P1=0.0952 P3=0.0952
+  I085 FR=0.01 rec=0.5 no material effect     maskLost=0.0 | M1 fa=0.01 det=0.99 d=1.0 | M2 fa=0.16 det=0.84 d=12.0 | esc P1=0.336 P3=0.354 P4u=0.367 | FR P1=0.0145 P3=0.0073 held=0.0173 rev P1=0.0952 P3=0.0952
+  I110 FR=0.01 rec=0.4667 no material effect     maskLost=0.0 | M1 fa=0.015 det=0.985 d=2.0 | M2 fa=0.17 det=0.83 d=12.0 | esc P1=0.373 P3=0.389 P4u=0.406 | FR P1=0.0146 P3=0.0075 held=0.0156 rev P1=0.0952 P3=0.0952
+  I125 FR=0.87 rec=1.0 false-reject-inducing  maskLost=0.037 | M1 fa=0.005 det=0.995 d=0.0 | M2 fa=0.14 det=0.86 d=2.0 | esc P1=0.058 P3=0.081 P4u=0.089 | FR P1=0.6194 P3=0.0068 held=0.566 rev P1=0.095 P3=0.0952
+  B05  FR=0.01 rec=0.4333 no material effect     maskLost=0.0 | M1 fa=0.01 det=0.99 d=2.0 | M2 fa=0.105 det=0.72 d=36.5 | esc P1=0.366 P3=0.375 P4u=0.417 | FR P1=0.0143 P3=0.0064 held=0.0121 rev P1=0.0952 P3=0.0952
+  B10  FR=0.12 rec=0.7 false-reject-inducing  maskLost=0.7778 | M1 fa=0.01 det=0.99 d=0.0 | M2 fa=0.14 det=0.86 d=2.5 | esc P1=0.24 P3=0.254 P4u=0.264 | FR P1=0.0924 P3=0.0069 held=0.0959 rev P1=0.0952 P3=0.0952
+  B15  FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.9259 | M1 fa=0.005 det=0.995 d=0.0 | M2 fa=0.16 det=0.84 d=1.0 | esc P1=0.057 P3=0.08 P4u=0.075 | FR P1=0.7098 P3=0.0068 held=0.6458 rev P1=0.0487 P3=0.0952
+  B25  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.01 det=0.99 d=0.0 | M2 fa=0.11 det=0.89 d=1.0 | esc P1=0.058 P3=0.082 P4u=0.069 | FR P1=0.7088 P3=0.0069 held=0.645 rev P1=0.0478 P3=0.0952
+  A02  FR=0.01 rec=0.4667 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=1.0 | M2 fa=0.11 det=0.89 d=13.0 | esc P1=0.373 P3=0.389 P4u=0.395 | FR P1=0.0145 P3=0.0069 held=0.017 rev P1=0.0952 P3=0.0952
+  A04  FR=0.01 rec=0.4667 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=1.0 | M2 fa=0.15 det=0.85 d=11.0 | esc P1=0.387 P3=0.373 P4u=0.411 | FR P1=0.0145 P3=0.0073 held=0.0169 rev P1=0.0952 P3=0.0952
+  A08  FR=0.02 rec=0.4333 no material effect     maskLost=0.0 | M1 fa=0.005 det=0.995 d=1.0 | M2 fa=0.145 det=0.855 d=5.0 | esc P1=0.425 P3=0.433 P4u=0.455 | FR P1=0.0223 P3=0.0077 held=0.0235 rev P1=0.0952 P3=0.0952
+  A16  FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.005 det=0.995 d=0.0 | M2 fa=0.13 det=0.87 d=1.0 | esc P1=0.056 P3=0.085 P4u=0.086 | FR P1=0.7099 P3=0.0115 held=0.6433 rev P1=0.0504 P3=0.0952
+  S5   FR=None rec=None -                      maskLost=None | M1 fa=0.02 det=0.98 d=2.0 | M2 fa=0.11 det=0.89 d=21.0 | esc P1=0.141 P3=0.179 P4u=0.174 | FR P1=0.382 P3=0.0069 held=0.3747 rev P1=0.0952 P3=0.0952
+
+[capsules] memory=361 calib=60 dev_norm=61 dev_anom=30
+  dev AUROC=0.5093  weak=True  t_rej=2.6852  L=64  h1=8.0 h2=8.0  masks=30/30
+  S0   FR=0.0 rec=0.0667 reference              maskLost=0.0 | M1 fa=0.0 det=None d=None | M2 fa=0.0 det=None d=None | esc P1=0.8267 P3=0.9217 P4u=0.82 | FR P1=0.0043 P3=0.0011 held=0.0 rev P1=0.0938 P3=0.0156
+  I055 FR=0.0164 rec=0.0667 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=1.0 | M2 fa=0.0 det=1.0 d=6.0 | esc P1=0.8517 P3=0.8717 P4u=0.85 | FR P1=0.0152 P3=0.0053 held=0.0112 rev P1=0.0938 P3=0.0938
+  I070 FR=0.0 rec=0.0333 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=2.0 | M2 fa=0.0 det=0.505 d=31.0 | esc P1=0.8867 P3=0.87 P4u=0.8667 | FR P1=0.0043 P3=0.005 held=0.0005 rev P1=0.0938 P3=0.0938
+  I085 FR=0.0 rec=0.0667 no material effect     maskLost=0.0 | M1 fa=0.0 det=0.91 d=23.0 | M2 fa=0.0 det=0.0 d=None | esc P1=0.8533 P3=0.8667 P4u=0.8483 | FR P1=0.0045 P3=0.0032 held=0.0001 rev P1=0.0938 P3=0.0652
+  I110 FR=0.0 rec=0.0667 no material effect     maskLost=0.0 | M1 fa=0.0 det=0.01 d=29.0 | M2 fa=0.0 det=0.0 d=None | esc P1=0.9017 P3=0.9317 P4u=0.8933 | FR P1=0.0044 P3=0.0011 held=0.0 rev P1=0.0938 P3=0.0173
+  I125 FR=0.0 rec=0.0667 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=4.0 | M2 fa=0.0 det=0.96 d=25.0 | esc P1=0.8567 P3=0.8333 P4u=0.8467 | FR P1=0.0044 P3=0.0051 held=0.0013 rev P1=0.0938 P3=0.0938
+  B05  FR=0.0 rec=0.0333 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=8.0 | M2 fa=0.0 det=0.005 d=18.0 | esc P1=0.88 P3=0.8767 P4u=0.8567 | FR P1=0.0043 P3=0.0051 held=0.0003 rev P1=0.0938 P3=0.0938
+  B10  FR=0.8033 rec=0.8 false-reject-inducing  maskLost=0.9655 | M1 fa=0.0 det=1.0 d=0.0 | M2 fa=0.0 det=1.0 d=2.0 | esc P1=0.3383 P3=0.4417 P4u=0.38 | FR P1=0.5707 P3=0.0049 held=0.4914 rev P1=0.0938 P3=0.0938
+  B15  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.0 det=1.0 d=0.0 | M2 fa=0.0 det=1.0 d=1.0 | esc P1=0.2283 P3=0.275 P4u=0.24 | FR P1=0.7048 P3=0.0048 held=0.6138 rev P1=0.0439 P3=0.0938
+  B25  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.0 det=1.0 d=0.0 | M2 fa=0.0 det=1.0 d=0.0 | esc P1=0.205 P3=0.2567 P4u=0.2167 | FR P1=0.7035 P3=0.0047 held=0.614 rev P1=0.0424 P3=0.0938
+  A02  FR=0.0 rec=0.0667 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=2.0 | M2 fa=0.0 det=1.0 d=14.0 | esc P1=0.8767 P3=0.875 P4u=0.865 | FR P1=0.0041 P3=0.0048 held=0.0014 rev P1=0.0938 P3=0.0938
+  A04  FR=0.0164 rec=0.0667 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=2.5 | M2 fa=0.0 det=1.0 d=19.0 | esc P1=0.8183 P3=0.8167 P4u=0.8017 | FR P1=0.0167 P3=0.0057 held=0.0109 rev P1=0.0938 P3=0.0938
+  A08  FR=0.0 rec=0.0333 no material effect     maskLost=0.0345 | M1 fa=0.0 det=1.0 d=2.0 | M2 fa=0.0 det=1.0 d=20.0 | esc P1=0.88 P3=0.8733 P4u=0.8567 | FR P1=0.0043 P3=0.0051 held=0.0007 rev P1=0.0938 P3=0.0938
+  A16  FR=0.5082 rec=0.6333 false-reject-inducing  maskLost=0.0345 | M1 fa=0.0 det=1.0 d=2.0 | M2 fa=0.0 det=1.0 d=2.0 | esc P1=0.4683 P3=0.5067 P4u=0.4833 | FR P1=0.361 P3=0.0167 held=0.3054 rev P1=0.0938 P3=0.0938
+  S5   FR=None rec=None -                      maskLost=None | M1 fa=0.0 det=1.0 d=8.0 | M2 fa=0.0 det=1.0 d=14.0 | esc P1=0.4083 P3=0.4883 P4u=0.4067 | FR P1=0.486 P3=0.005 held=0.4268 rev P1=0.0915 P3=0.0938
+
+[cashew] memory=300 calib=50 dev_norm=50 dev_anom=30
+  dev AUROC=0.9293  weak=False  t_rej=1.7692  L=53  h1=8.0 h2=6.0  masks=30/30
+  S0   FR=0.06 rec=0.7 reference              maskLost=0.0 | M1 fa=0.19 det=None d=None | M2 fa=0.91 det=None d=None | esc P1=0.1717 P3=0.275 P4u=0.24 | FR P1=0.0637 P3=0.0588 held=0.0025 rev P1=0.083 P3=0.0639
+  I055 FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.03 det=0.97 d=1.0 | M2 fa=0.39 det=0.61 d=1.0 | esc P1=0.025 P3=0.0683 P4u=0.0367 | FR P1=0.7345 P3=0.04 held=0.6228 rev P1=0.0236 P3=0.0943
+  I070 FR=0.44 rec=0.9667 false-reject-inducing  maskLost=0.0 | M1 fa=0.005 det=0.995 d=3.0 | M2 fa=0.34 det=0.66 d=2.0 | esc P1=0.0717 P3=0.1083 P4u=0.075 | FR P1=0.3394 P3=0.0451 held=0.2708 rev P1=0.0943 P3=0.0943
+  I085 FR=0.14 rec=0.8 no material effect     maskLost=0.0 | M1 fa=0.005 det=0.995 d=15.0 | M2 fa=0.335 det=0.665 d=9.0 | esc P1=0.1117 P3=0.2133 P4u=0.17 | FR P1=0.1229 P3=0.0583 held=0.0375 rev P1=0.0783 P3=0.0936
+  I110 FR=0.2 rec=0.9667 false-reject-inducing  maskLost=0.0 | M1 fa=0.02 det=0.955 d=18.0 | M2 fa=0.34 det=0.66 d=5.0 | esc P1=0.065 P3=0.1117 P4u=0.0783 | FR P1=0.162 P3=0.0892 held=0.0601 rev P1=0.0942 P3=0.0937
+  I125 FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.0667 | M1 fa=0.03 det=0.97 d=2.0 | M2 fa=0.325 det=0.675 d=1.0 | esc P1=0.0367 P3=0.08 P4u=0.0517 | FR P1=0.7335 P3=0.0469 held=0.6131 rev P1=0.0245 P3=0.0943
+  B05  FR=0.06 rec=0.7333 no material effect     maskLost=0.0 | M1 fa=0.025 det=0.975 d=2.0 | M2 fa=0.36 det=0.62 d=12.5 | esc P1=0.1867 P3=0.2817 P4u=0.25 | FR P1=0.0643 P3=0.0256 held=0.0284 rev P1=0.0916 P3=0.0943
+  B10  FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.9 | M1 fa=0.03 det=0.97 d=0.0 | M2 fa=0.365 det=0.635 d=1.0 | esc P1=0.0483 P3=0.1017 P4u=0.06 | FR P1=0.7362 P3=0.0221 held=0.6376 rev P1=0.0231 P3=0.0943
+  B15  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.025 det=0.975 d=0.0 | M2 fa=0.35 det=0.65 d=0.0 | esc P1=0.0283 P3=0.075 P4u=0.0367 | FR P1=0.7342 P3=0.0206 held=0.6405 rev P1=0.0242 P3=0.0943
+  B25  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.035 det=0.965 d=0.0 | M2 fa=0.32 det=0.68 d=0.0 | esc P1=0.045 P3=0.08 P4u=0.05 | FR P1=0.734 P3=0.0209 held=0.6396 rev P1=0.0221 P3=0.0943
+  A02  FR=0.1 rec=0.8 no material effect     maskLost=0.0 | M1 fa=0.015 det=0.985 d=1.0 | M2 fa=0.365 det=0.635 d=6.0 | esc P1=0.1 P3=0.2067 P4u=0.1333 | FR P1=0.0933 P3=0.021 held=0.0502 rev P1=0.0786 P3=0.0943
+  A04  FR=0.12 rec=0.8 no material effect     maskLost=0.0 | M1 fa=0.04 det=0.96 d=1.0 | M2 fa=0.375 det=0.625 d=5.0 | esc P1=0.1617 P3=0.2217 P4u=0.19 | FR P1=0.1082 P3=0.0233 held=0.0744 rev P1=0.094 P3=0.0943
+  A08  FR=0.82 rec=0.9333 false-reject-inducing  maskLost=0.0 | M1 fa=0.03 det=0.97 d=1.0 | M2 fa=0.335 det=0.665 d=1.0 | esc P1=0.0583 P3=0.1217 P4u=0.0817 | FR P1=0.6073 P3=0.0355 held=0.5125 rev P1=0.0924 P3=0.0943
+  A16  FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.02 det=0.98 d=0.0 | M2 fa=0.305 det=0.695 d=0.0 | esc P1=0.045 P3=0.0933 P4u=0.055 | FR P1=0.7347 P3=0.0275 held=0.6323 rev P1=0.0225 P3=0.0943
+  S5   FR=None rec=None -                      maskLost=None | M1 fa=0.02 det=0.98 d=2.5 | M2 fa=0.29 det=0.71 d=10.0 | esc P1=0.0867 P3=0.1317 P4u=0.0983 | FR P1=0.5581 P3=0.0228 held=0.484 rev P1=0.0427 P3=0.0943
+
+[chewinggum] memory=302 calib=50 dev_norm=50 dev_anom=30
+  dev AUROC=0.948  weak=False  t_rej=1.6362  L=53  h1=6.0 h2=6.0  masks=30/30
+  S0   FR=0.06 rec=0.9333 reference              maskLost=0.0 | M1 fa=0.755 det=None d=None | M2 fa=1.0 det=None d=None | esc P1=0.0533 P3=0.0733 P4u=0.0533 | FR P1=0.0633 P3=0.0364 held=0.0138 rev P1=0.0566 P3=0.0755
+  I055 FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.275 det=0.725 d=0.0 | M2 fa=0.625 det=0.375 d=1.0 | esc P1=0.015 P3=0.045 P4u=0.015 | FR P1=0.7356 P3=0.0192 held=0.6408 rev P1=0.0142 P3=0.0943
+  I070 FR=0.16 rec=0.9333 false-reject-inducing  maskLost=0.0 | M1 fa=0.24 det=0.76 d=1.0 | M2 fa=0.595 det=0.405 d=4.0 | esc P1=0.065 P3=0.0917 P4u=0.075 | FR P1=0.1374 P3=0.0217 held=0.1145 rev P1=0.0943 P3=0.0943
+  I085 FR=0.06 rec=0.9333 no material effect     maskLost=0.0 | M1 fa=0.29 det=0.71 d=3.0 | M2 fa=0.64 det=0.36 d=7.0 | esc P1=0.0483 P3=0.1 P4u=0.0483 | FR P1=0.0644 P3=0.0202 held=0.0265 rev P1=0.0554 P3=0.0942
+  I110 FR=0.98 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.245 det=0.755 d=0.0 | M2 fa=0.585 det=0.415 d=1.0 | esc P1=0.015 P3=0.0317 P4u=0.015 | FR P1=0.7217 P3=0.0205 held=0.6292 rev P1=0.0298 P3=0.0943
+  I125 FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.3333 | M1 fa=0.305 det=0.695 d=0.0 | M2 fa=0.645 det=0.355 d=0.0 | esc P1=0.0283 P3=0.0567 P4u=0.0283 | FR P1=0.7367 P3=0.019 held=0.6415 rev P1=0.017 P3=0.0943
+  B05  FR=0.08 rec=0.9333 no material effect     maskLost=0.0 | M1 fa=0.27 det=0.73 d=2.0 | M2 fa=0.62 det=0.38 d=7.0 | esc P1=0.0617 P3=0.0967 P4u=0.0717 | FR P1=0.0782 P3=0.0214 held=0.0585 rev P1=0.0942 P3=0.0943
+  B10  FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.8667 | M1 fa=0.295 det=0.705 d=0.0 | M2 fa=0.61 det=0.39 d=1.0 | esc P1=0.0183 P3=0.035 P4u=0.0183 | FR P1=0.7337 P3=0.0194 held=0.6404 rev P1=0.0167 P3=0.0943
+  B15  FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.9667 | M1 fa=0.2 det=0.8 d=0.0 | M2 fa=0.615 det=0.385 d=0.0 | esc P1=0.0317 P3=0.0383 P4u=0.0317 | FR P1=0.736 P3=0.0213 held=0.6373 rev P1=0.015 P3=0.0943
+  B25  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.195 det=0.805 d=0.0 | M2 fa=0.585 det=0.415 d=0.0 | esc P1=0.0217 P3=0.0483 P4u=0.0217 | FR P1=0.7342 P3=0.0192 held=0.6382 rev P1=0.016 P3=0.0943
+  A02  FR=0.12 rec=0.9667 no material effect     maskLost=0.0 | M1 fa=0.255 det=0.745 d=1.0 | M2 fa=0.625 det=0.375 d=5.0 | esc P1=0.0533 P3=0.0833 P4u=0.0583 | FR P1=0.1067 P3=0.0214 held=0.0872 rev P1=0.0943 P3=0.0943
+  A04  FR=0.2 rec=0.9333 false-reject-inducing  maskLost=0.0 | M1 fa=0.24 det=0.76 d=1.0 | M2 fa=0.63 det=0.37 d=4.0 | esc P1=0.0633 P3=0.0817 P4u=0.0633 | FR P1=0.1656 P3=0.0215 held=0.1462 rev P1=0.0943 P3=0.0943
+  A08  FR=0.54 rec=0.9667 false-reject-inducing  maskLost=0.0 | M1 fa=0.255 det=0.745 d=1.0 | M2 fa=0.62 det=0.38 d=2.0 | esc P1=0.05 P3=0.07 P4u=0.055 | FR P1=0.4055 P3=0.0253 held=0.3497 rev P1=0.0943 P3=0.0943
+  A16  FR=0.96 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.235 det=0.765 d=0.0 | M2 fa=0.56 det=0.44 d=1.0 | esc P1=0.0183 P3=0.0317 P4u=0.0183 | FR P1=0.7076 P3=0.0265 held=0.6117 rev P1=0.0436 P3=0.0943
+  S5   FR=None rec=None -                      maskLost=None | M1 fa=0.22 det=0.78 d=1.0 | M2 fa=0.585 det=0.415 d=5.0 | esc P1=0.0267 P3=0.0583 P4u=0.0267 | FR P1=0.564 P3=0.0216 held=0.5027 rev P1=0.0469 P3=0.0943
+
+[fryum] memory=300 calib=50 dev_norm=50 dev_anom=30
+  dev AUROC=0.87  weak=False  t_rej=1.839  L=53  h1=8.0 h2=6.0  masks=30/30
+  S0   FR=0.0 rec=0.6667 reference              maskLost=0.0 | M1 fa=0.005 det=None d=None | M2 fa=0.73 det=None d=None | esc P1=0.25 P3=0.2317 P4u=0.2533 | FR P1=0.0043 P3=0.0012 held=0.0 rev P1=0.0943 P3=0.0249
+  I055 FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.0 det=1.0 d=1.0 | M2 fa=0.27 det=0.73 d=1.0 | esc P1=0.0517 P3=0.06 P4u=0.0483 | FR P1=0.7184 P3=0.0213 held=0.612 rev P1=0.0274 P3=0.0943
+  I070 FR=0.94 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.0 det=1.0 d=1.0 | M2 fa=0.215 det=0.785 d=1.0 | esc P1=0.0867 P3=0.1 P4u=0.0917 | FR P1=0.6796 P3=0.0221 held=0.5781 rev P1=0.0657 P3=0.0943
+  I085 FR=0.2 rec=0.8333 false-reject-inducing  maskLost=0.0 | M1 fa=0.0 det=1.0 d=4.0 | M2 fa=0.235 det=0.765 d=3.0 | esc P1=0.1933 P3=0.19 P4u=0.1967 | FR P1=0.144 P3=0.0177 held=0.1366 rev P1=0.0943 P3=0.0943
+  I110 FR=0.0 rec=0.7667 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=15.0 | M2 fa=0.245 det=0.755 d=6.0 | esc P1=0.2367 P3=0.2333 P4u=0.2433 | FR P1=0.0045 P3=0.0052 held=0.02 rev P1=0.0943 P3=0.0943
+  I125 FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.1071 | M1 fa=0.0 det=1.0 d=2.0 | M2 fa=0.305 det=0.695 d=1.0 | esc P1=0.0467 P3=0.055 P4u=0.0483 | FR P1=0.7169 P3=0.0419 held=0.5924 rev P1=0.0299 P3=0.0943
+  B05  FR=0.0 rec=0.6667 no material effect     maskLost=0.0 | M1 fa=0.005 det=0.995 d=9.0 | M2 fa=0.22 det=0.78 d=9.0 | esc P1=0.27 P3=0.2633 P4u=0.2767 | FR P1=0.0045 P3=0.0047 held=0.0176 rev P1=0.0943 P3=0.0943
+  B10  FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.9286 | M1 fa=0.0 det=1.0 d=0.0 | M2 fa=0.245 det=0.755 d=0.0 | esc P1=0.0667 P3=0.08 P4u=0.0733 | FR P1=0.7177 P3=0.0078 held=0.6258 rev P1=0.0294 P3=0.0943
+  B15  FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.9643 | M1 fa=0.0 det=1.0 d=0.0 | M2 fa=0.19 det=0.81 d=0.0 | esc P1=0.07 P3=0.0733 P4u=0.0733 | FR P1=0.7172 P3=0.0048 held=0.6292 rev P1=0.028 P3=0.0943
+  B25  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.0 det=1.0 d=0.0 | M2 fa=0.25 det=0.75 d=0.0 | esc P1=0.0633 P3=0.075 P4u=0.065 | FR P1=0.7182 P3=0.0043 held=0.6299 rev P1=0.0286 P3=0.0943
+  A02  FR=0.0 rec=0.7 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=11.0 | M2 fa=0.26 det=0.715 d=13.0 | esc P1=0.285 P3=0.2833 P4u=0.29 | FR P1=0.0045 P3=0.0049 held=0.0131 rev P1=0.0943 P3=0.0943
+  A04  FR=0.02 rec=0.7333 no material effect     maskLost=0.0357 | M1 fa=0.0 det=1.0 d=5.0 | M2 fa=0.21 det=0.79 d=6.0 | esc P1=0.255 P3=0.2483 P4u=0.2633 | FR P1=0.0193 P3=0.0068 held=0.0353 rev P1=0.0943 P3=0.0943
+  A08  FR=0.04 rec=0.7 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=3.0 | M2 fa=0.23 det=0.77 d=7.0 | esc P1=0.2533 P3=0.2583 P4u=0.2583 | FR P1=0.0327 P3=0.0072 held=0.0388 rev P1=0.0943 P3=0.0943
+  A16  FR=0.22 rec=0.7333 false-reject-inducing  maskLost=0.0 | M1 fa=0.0 det=1.0 d=2.0 | M2 fa=0.275 det=0.725 d=3.0 | esc P1=0.2467 P3=0.2533 P4u=0.2583 | FR P1=0.1645 P3=0.0105 held=0.1533 rev P1=0.0943 P3=0.0943
+  S5   FR=None rec=None -                      maskLost=None | M1 fa=0.0 det=1.0 d=10.0 | M2 fa=0.32 det=0.68 d=10.0 | esc P1=0.1067 P3=0.11 P4u=0.1067 | FR P1=0.5328 P3=0.0047 held=0.4916 rev P1=0.0863 P3=0.0943
+
+[macaroni1] memory=600 calib=100 dev_norm=100 dev_anom=30
+  dev AUROC=0.8983  weak=False  t_rej=1.8003  L=105  h1=8.0 h2=8.0  masks=30/30
+  S0   FR=0.0 rec=0.1333 reference              maskLost=0.0 | M1 fa=0.16 det=None d=None | M2 fa=0.005 det=None d=None | esc P1=0.41 P3=0.482 P4u=0.402 | FR P1=0.0036 P3=0.0001 held=0.0 rev P1=0.0952 P3=0.0271
+  I055 FR=0.01 rec=0.5333 no material effect     maskLost=0.0333 | M1 fa=0.025 det=0.975 d=1.0 | M2 fa=0.0 det=1.0 d=5.0 | esc P1=0.385 P3=0.436 P4u=0.403 | FR P1=0.0116 P3=0.0043 held=0.0219 rev P1=0.0952 P3=0.0952
+  I070 FR=0.0 rec=0.2667 no material effect     maskLost=0.0 | M1 fa=0.025 det=0.975 d=2.0 | M2 fa=0.0 det=1.0 d=22.0 | esc P1=0.512 P3=0.53 P4u=0.518 | FR P1=0.0042 P3=0.0037 held=0.005 rev P1=0.0952 P3=0.0952
+  I085 FR=0.0 rec=0.1333 no material effect     maskLost=0.0 | M1 fa=0.035 det=0.965 d=7.0 | M2 fa=0.0 det=0.01 d=23.0 | esc P1=0.461 P3=0.431 P4u=0.473 | FR P1=0.0035 P3=0.0027 held=0.0003 rev P1=0.0952 P3=0.0865
+  I110 FR=0.0 rec=0.2 no material effect     maskLost=0.0 | M1 fa=0.04 det=0.96 d=10.0 | M2 fa=0.0 det=0.035 d=15.0 | esc P1=0.43 P3=0.396 P4u=0.419 | FR P1=0.0041 P3=0.0029 held=0.0007 rev P1=0.0952 P3=0.091
+  I125 FR=0.0 rec=0.3667 no material effect     maskLost=0.0 | M1 fa=0.03 det=0.97 d=2.0 | M2 fa=0.0 det=1.0 d=14.0 | esc P1=0.452 P3=0.488 P4u=0.471 | FR P1=0.0041 P3=0.0043 held=0.0085 rev P1=0.0952 P3=0.0952
+  B05  FR=0.0 rec=0.1667 no material effect     maskLost=0.0 | M1 fa=0.045 det=0.955 d=4.0 | M2 fa=0.0 det=0.045 d=26.0 | esc P1=0.482 P3=0.449 P4u=0.499 | FR P1=0.0041 P3=0.0034 held=0.0009 rev P1=0.0952 P3=0.0929
+  B10  FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.9667 | M1 fa=0.04 det=0.96 d=0.0 | M2 fa=0.0 det=1.0 d=2.0 | esc P1=0.095 P3=0.154 P4u=0.098 | FR P1=0.7056 P3=0.0039 held=0.615 rev P1=0.0346 P3=0.0952
+  B15  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.04 det=0.96 d=0.0 | M2 fa=0.0 det=1.0 d=1.0 | esc P1=0.08 P3=0.149 P4u=0.081 | FR P1=0.7047 P3=0.0041 held=0.615 rev P1=0.0322 P3=0.0952
+  B25  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.025 det=0.975 d=0.0 | M2 fa=0.0 det=1.0 d=1.0 | esc P1=0.098 P3=0.164 P4u=0.093 | FR P1=0.7059 P3=0.0044 held=0.6144 rev P1=0.0333 P3=0.0952
+  A02  FR=0.0 rec=0.4667 no material effect     maskLost=0.0667 | M1 fa=0.045 det=0.955 d=2.0 | M2 fa=0.01 det=0.99 d=24.0 | esc P1=0.421 P3=0.458 P4u=0.433 | FR P1=0.0044 P3=0.004 held=0.0087 rev P1=0.0952 P3=0.0952
+  A04  FR=0.01 rec=0.3 no material effect     maskLost=0.0333 | M1 fa=0.045 det=0.955 d=3.0 | M2 fa=0.0 det=1.0 d=19.5 | esc P1=0.467 P3=0.482 P4u=0.479 | FR P1=0.0111 P3=0.0037 held=0.0095 rev P1=0.0952 P3=0.0952
+  A08  FR=0.03 rec=0.3667 no material effect     maskLost=0.0 | M1 fa=0.03 det=0.97 d=2.0 | M2 fa=0.0 det=1.0 d=9.0 | esc P1=0.479 P3=0.507 P4u=0.494 | FR P1=0.0261 P3=0.0046 held=0.0255 rev P1=0.0952 P3=0.0952
+  A16  FR=0.79 rec=0.7333 false-reject-inducing  maskLost=0.0333 | M1 fa=0.025 det=0.975 d=2.0 | M2 fa=0.005 det=0.995 d=2.0 | esc P1=0.218 P3=0.338 P4u=0.29 | FR P1=0.5617 P3=0.0158 held=0.4735 rev P1=0.0952 P3=0.0952
+  S5   FR=None rec=None -                      maskLost=None | M1 fa=0.035 det=0.965 d=4.0 | M2 fa=0.0 det=1.0 d=21.0 | esc P1=0.157 P3=0.223 P4u=0.151 | FR P1=0.5265 P3=0.0036 held=0.457 rev P1=0.0605 P3=0.0952
+
+[macaroni2] memory=600 calib=100 dev_norm=100 dev_anom=30
+  dev AUROC=0.6493  weak=True  t_rej=2.3661  L=105  h1=10.0 h2=8.0  masks=30/30
+  S0   FR=0.0 rec=0.0 reference              maskLost=0.0 | M1 fa=0.0 det=None d=None | M2 fa=0.0 det=None d=None | esc P1=0.875 P3=0.943 P4u=0.911 | FR P1=0.0026 P3=0.0005 held=0.0 rev P1=0.054 P3=0.0127
+  I055 FR=0.01 rec=0.0667 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=2.0 | M2 fa=0.0 det=1.0 d=16.0 | esc P1=0.817 P3=0.816 P4u=0.832 | FR P1=0.0112 P3=0.0043 held=0.0039 rev P1=0.0952 P3=0.0952
+  I070 FR=0.0 rec=0.0 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=5.0 | M2 fa=0.0 det=0.0 d=None | esc P1=0.838 P3=0.862 P4u=0.857 | FR P1=0.0029 P3=0.0024 held=0.0 rev P1=0.0633 P3=0.0502
+  I085 FR=0.0 rec=0.0 no material effect     maskLost=0.0 | M1 fa=0.0 det=0.78 d=51.0 | M2 fa=0.0 det=0.0 d=None | esc P1=0.904 P3=0.97 P4u=0.938 | FR P1=0.0019 P3=0.0009 held=0.0 rev P1=0.0458 P3=0.0163
+  I110 FR=0.0 rec=0.0 no material effect     maskLost=0.0 | M1 fa=0.0 det=0.015 d=62.0 | M2 fa=0.0 det=0.0 d=None | esc P1=0.855 P3=0.892 P4u=0.851 | FR P1=0.0032 P3=0.0008 held=0.0 rev P1=0.0696 P3=0.0223
+  I125 FR=0.0 rec=0.1333 no material effect     maskLost=0.4483 | M1 fa=0.0 det=1.0 d=4.0 | M2 fa=0.0 det=0.975 d=38.0 | esc P1=0.78 P3=0.792 P4u=0.785 | FR P1=0.0047 P3=0.0043 held=0.0021 rev P1=0.0952 P3=0.0951
+  B05  FR=0.0 rec=0.0 no material effect     maskLost=0.0 | M1 fa=0.0 det=1.0 d=32.0 | M2 fa=0.0 det=0.0 d=None | esc P1=0.882 P3=0.924 P4u=0.932 | FR P1=0.0031 P3=0.0019 held=0.0 rev P1=0.0669 P3=0.0359
+  B10  FR=0.64 rec=0.8333 false-reject-inducing  maskLost=0.8621 | M1 fa=0.0 det=1.0 d=0.0 | M2 fa=0.0 det=1.0 d=3.0 | esc P1=0.331 P3=0.375 P4u=0.365 | FR P1=0.4565 P3=0.0066 held=0.3991 rev P1=0.0952 P3=0.0952
+  B15  FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.9655 | M1 fa=0.0 det=1.0 d=0.0 | M2 fa=0.005 det=0.995 d=1.0 | esc P1=0.26 P3=0.289 P4u=0.269 | FR P1=0.7053 P3=0.0044 held=0.6134 rev P1=0.0163 P3=0.0952
+  B25  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.0 det=1.0 d=0.0 | M2 fa=0.0 det=1.0 d=1.0 | esc P1=0.257 P3=0.281 P4u=0.264 | FR P1=0.7054 P3=0.0046 held=0.613 rev P1=0.0153 P3=0.0952
+  A02  FR=0.0 rec=0.0333 no material effect     maskLost=0.069 | M1 fa=0.0 det=1.0 d=10.0 | M2 fa=0.0 det=0.005 d=44.0 | esc P1=0.873 P3=0.887 P4u=0.896 | FR P1=0.0039 P3=0.0032 held=0.0 rev P1=0.0851 P3=0.0705
+  A04  FR=0.0 rec=0.0333 no material effect     maskLost=0.069 | M1 fa=0.0 det=1.0 d=14.0 | M2 fa=0.0 det=0.0 d=None | esc P1=0.841 P3=0.863 P4u=0.853 | FR P1=0.0034 P3=0.0022 held=0.0 rev P1=0.0684 P3=0.0552
+  A08  FR=0.01 rec=0.0 no material effect     maskLost=0.0345 | M1 fa=0.0 det=1.0 d=11.0 | M2 fa=0.005 det=0.01 d=46.0 | esc P1=0.851 P3=0.858 P4u=0.842 | FR P1=0.0112 P3=0.0042 held=0.0001 rev P1=0.0906 P3=0.0813
+  A16  FR=0.22 rec=0.4 false-reject-inducing  maskLost=0.0345 | M1 fa=0.0 det=1.0 d=6.0 | M2 fa=0.0 det=1.0 d=6.0 | esc P1=0.645 P3=0.68 P4u=0.682 | FR P1=0.1596 P3=0.0178 held=0.1142 rev P1=0.0952 P3=0.0952
+  S5   FR=None rec=None -                      maskLost=None | M1 fa=0.0 det=1.0 d=19.0 | M2 fa=0.0 det=1.0 d=22.0 | esc P1=0.407 P3=0.451 P4u=0.431 | FR P1=0.464 P3=0.0042 held=0.4048 rev P1=0.0835 P3=0.0952
+
+[pcb1] memory=602 calib=101 dev_norm=100 dev_anom=30
+  dev AUROC=0.9727  weak=False  t_rej=1.9787  L=105  h1=8.0 h2=8.0  masks=30/30
+  S0   FR=0.0 rec=0.5 reference              maskLost=0.0 | M1 fa=0.81 det=None d=None | M2 fa=0.82 det=None d=None | esc P1=0.241 P3=0.255 P4u=0.277 | FR P1=0.0044 P3=0.0038 held=0.005 rev P1=0.0952 P3=0.0952
+  I055 FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.215 det=0.785 d=0.0 | M2 fa=0.27 det=0.73 d=1.0 | esc P1=0.024 P3=0.042 P4u=0.036 | FR P1=0.7064 P3=0.0042 held=0.6513 rev P1=0.043 P3=0.0952
+  I070 FR=0.23 rec=0.9333 false-reject-inducing  maskLost=0.0 | M1 fa=0.17 det=0.83 d=1.0 | M2 fa=0.305 det=0.695 d=2.0 | esc P1=0.071 P3=0.074 P4u=0.087 | FR P1=0.169 P3=0.005 held=0.1737 rev P1=0.0952 P3=0.0952
+  I085 FR=0.0 rec=0.6 no material effect     maskLost=0.0 | M1 fa=0.255 det=0.745 d=1.0 | M2 fa=0.345 det=0.655 d=4.0 | esc P1=0.3 P3=0.302 P4u=0.31 | FR P1=0.0046 P3=0.0043 held=0.0175 rev P1=0.0952 P3=0.0952
+  I110 FR=0.0 rec=0.5667 no material effect     maskLost=0.0 | M1 fa=0.3 det=0.7 d=5.0 | M2 fa=0.325 det=0.675 d=16.0 | esc P1=0.27 P3=0.276 P4u=0.289 | FR P1=0.0045 P3=0.0041 held=0.0146 rev P1=0.0952 P3=0.0952
+  I125 FR=0.36 rec=1.0 false-reject-inducing  maskLost=0.0667 | M1 fa=0.23 det=0.77 d=1.0 | M2 fa=0.3 det=0.7 d=2.0 | esc P1=0.045 P3=0.051 P4u=0.053 | FR P1=0.2616 P3=0.0072 held=0.2545 rev P1=0.0952 P3=0.0952
+  B05  FR=0.0 rec=0.5333 no material effect     maskLost=0.0 | M1 fa=0.205 det=0.795 d=2.0 | M2 fa=0.215 det=0.785 d=7.0 | esc P1=0.357 P3=0.362 P4u=0.373 | FR P1=0.0047 P3=0.004 held=0.0137 rev P1=0.0952 P3=0.0952
+  B10  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.165 det=0.835 d=0.0 | M2 fa=0.275 det=0.725 d=1.0 | esc P1=0.032 P3=0.033 P4u=0.029 | FR P1=0.705 P3=0.0045 held=0.649 rev P1=0.0415 P3=0.0952
+  B15  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.3 det=0.7 d=0.0 | M2 fa=0.36 det=0.64 d=0.0 | esc P1=0.043 P3=0.042 P4u=0.039 | FR P1=0.7075 P3=0.0046 held=0.6516 rev P1=0.0437 P3=0.0952
+  B25  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.19 det=0.81 d=0.0 | M2 fa=0.295 det=0.705 d=0.0 | esc P1=0.03 P3=0.03 P4u=0.041 | FR P1=0.7051 P3=0.0043 held=0.6486 rev P1=0.0413 P3=0.0952
+  A02  FR=0.04 rec=0.7 no material effect     maskLost=0.0 | M1 fa=0.235 det=0.765 d=1.0 | M2 fa=0.32 det=0.68 d=3.0 | esc P1=0.234 P3=0.243 P4u=0.247 | FR P1=0.0336 P3=0.0042 held=0.047 rev P1=0.0952 P3=0.0952
+  A04  FR=0.1 rec=0.7667 false-reject-inducing  maskLost=0.0 | M1 fa=0.25 det=0.75 d=1.0 | M2 fa=0.31 det=0.69 d=2.0 | esc P1=0.192 P3=0.195 P4u=0.208 | FR P1=0.0747 P3=0.0049 held=0.0852 rev P1=0.0952 P3=0.0952
+  A08  FR=0.04 rec=0.7 no material effect     maskLost=0.0 | M1 fa=0.245 det=0.755 d=1.0 | M2 fa=0.335 det=0.665 d=3.0 | esc P1=0.224 P3=0.236 P4u=0.24 | FR P1=0.0343 P3=0.0043 held=0.0466 rev P1=0.0952 P3=0.0952
+  A16  FR=0.23 rec=0.8333 false-reject-inducing  maskLost=0.0 | M1 fa=0.2 det=0.8 d=1.0 | M2 fa=0.275 det=0.725 d=2.0 | esc P1=0.149 P3=0.149 P4u=0.156 | FR P1=0.1656 P3=0.0052 held=0.1677 rev P1=0.0952 P3=0.0952
+  S5   FR=None rec=None -                      maskLost=None | M1 fa=0.285 det=0.715 d=2.0 | M2 fa=0.36 det=0.64 d=7.0 | esc P1=0.059 P3=0.06 P4u=0.073 | FR P1=0.5282 P3=0.0043 held=0.5243 rev P1=0.0936 P3=0.0952
+
+[pcb2] memory=601 calib=100 dev_norm=100 dev_anom=30
+  dev AUROC=0.9327  weak=False  t_rej=1.7305  L=105  h1=8.0 h2=10.0  masks=30/30
+  S0   FR=0.02 rec=0.6667 reference              maskLost=0.0 | M1 fa=0.26 det=None d=None | M2 fa=0.735 det=None d=None | esc P1=0.264 P3=0.247 P4u=0.285 | FR P1=0.0247 P3=0.0216 held=0.0026 rev P1=0.0952 P3=0.092
+  I055 FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.045 det=0.955 d=0.0 | M2 fa=0.24 det=0.76 d=1.0 | esc P1=0.06 P3=0.074 P4u=0.072 | FR P1=0.7132 P3=0.0102 held=0.6384 rev P1=0.05 P3=0.0952
+  I070 FR=0.12 rec=0.8 no material effect     maskLost=0.0 | M1 fa=0.07 det=0.93 d=1.0 | M2 fa=0.285 det=0.715 d=4.0 | esc P1=0.202 P3=0.214 P4u=0.218 | FR P1=0.0947 P3=0.0114 held=0.094 rev P1=0.0952 P3=0.0952
+  I085 FR=0.02 rec=0.6667 no material effect     maskLost=0.0 | M1 fa=0.09 det=0.91 d=3.0 | M2 fa=0.26 det=0.74 d=17.5 | esc P1=0.254 P3=0.258 P4u=0.276 | FR P1=0.0246 P3=0.01 held=0.0239 rev P1=0.0952 P3=0.0952
+  I110 FR=0.02 rec=0.7 no material effect     maskLost=0.0 | M1 fa=0.06 det=0.94 d=6.5 | M2 fa=0.24 det=0.76 d=18.0 | esc P1=0.215 P3=0.244 P4u=0.234 | FR P1=0.0247 P3=0.0103 held=0.0254 rev P1=0.0952 P3=0.0952
+  I125 FR=0.26 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.04 det=0.96 d=1.0 | M2 fa=0.27 det=0.73 d=3.0 | esc P1=0.051 P3=0.07 P4u=0.061 | FR P1=0.1943 P3=0.0128 held=0.1876 rev P1=0.0952 P3=0.0952
+  B05  FR=0.02 rec=0.6667 no material effect     maskLost=0.0 | M1 fa=0.075 det=0.925 d=2.0 | M2 fa=0.3 det=0.7 d=18.0 | esc P1=0.266 P3=0.274 P4u=0.287 | FR P1=0.0246 P3=0.0099 held=0.0241 rev P1=0.0952 P3=0.0952
+  B10  FR=1.0 rec=1.0 false-reject-inducing  maskLost=0.9667 | M1 fa=0.07 det=0.93 d=0.0 | M2 fa=0.245 det=0.755 d=1.0 | esc P1=0.047 P3=0.066 P4u=0.049 | FR P1=0.7117 P3=0.0102 held=0.6379 rev P1=0.0463 P3=0.0952
+  B15  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.075 det=0.925 d=0.0 | M2 fa=0.305 det=0.695 d=0.0 | esc P1=0.05 P3=0.067 P4u=0.073 | FR P1=0.7138 P3=0.0106 held=0.6372 rev P1=0.0458 P3=0.0952
+  B25  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.07 det=0.93 d=0.0 | M2 fa=0.305 det=0.695 d=0.0 | esc P1=0.062 P3=0.071 P4u=0.069 | FR P1=0.7142 P3=0.0101 held=0.6388 rev P1=0.0467 P3=0.0952
+  A02  FR=0.04 rec=0.7 no material effect     maskLost=0.0 | M1 fa=0.065 det=0.935 d=1.0 | M2 fa=0.28 det=0.72 d=6.0 | esc P1=0.237 P3=0.25 P4u=0.249 | FR P1=0.0395 P3=0.0109 held=0.0444 rev P1=0.0952 P3=0.0952
+  A04  FR=0.05 rec=0.8 no material effect     maskLost=0.0 | M1 fa=0.045 det=0.955 d=1.0 | M2 fa=0.18 det=0.82 d=4.0 | esc P1=0.191 P3=0.201 P4u=0.209 | FR P1=0.0462 P3=0.0102 held=0.0547 rev P1=0.0952 P3=0.0952
+  A08  FR=0.11 rec=0.7667 no material effect     maskLost=0.0 | M1 fa=0.09 det=0.91 d=1.0 | M2 fa=0.25 det=0.75 d=4.0 | esc P1=0.188 P3=0.198 P4u=0.202 | FR P1=0.0888 P3=0.0115 held=0.0906 rev P1=0.0952 P3=0.0952
+  A16  FR=0.8 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.045 det=0.955 d=0.0 | M2 fa=0.265 det=0.735 d=2.0 | esc P1=0.044 P3=0.057 P4u=0.059 | FR P1=0.5728 P3=0.0107 held=0.515 rev P1=0.0952 P3=0.0952
+  S5   FR=None rec=None -                      maskLost=None | M1 fa=0.065 det=0.935 d=2.0 | M2 fa=0.21 det=0.79 d=17.0 | esc P1=0.092 P3=0.115 P4u=0.115 | FR P1=0.5376 P3=0.0099 held=0.509 rev P1=0.0869 P3=0.0952
+
+[pcb3] memory=604 calib=100 dev_norm=101 dev_anom=30
+  dev AUROC=0.8683  weak=False  t_rej=1.792  L=106  h1=8.0 h2=8.0  masks=30/30
+  S0   FR=0.0198 rec=0.5333 reference              maskLost=0.0 | M1 fa=0.8 det=None d=None | M2 fa=0.89 det=None d=None | esc P1=0.338 P3=0.352 P4u=0.365 | FR P1=0.0243 P3=0.0152 held=0.0099 rev P1=0.0943 P3=0.0943
+  I055 FR=0.9901 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.235 det=0.765 d=0.0 | M2 fa=0.36 det=0.64 d=2.0 | esc P1=0.073 P3=0.097 P4u=0.076 | FR P1=0.7086 P3=0.01 held=0.6425 rev P1=0.0519 P3=0.0943
+  I070 FR=0.1584 rec=0.7333 false-reject-inducing  maskLost=0.0 | M1 fa=0.25 det=0.75 d=1.0 | M2 fa=0.375 det=0.625 d=4.0 | esc P1=0.233 P3=0.258 P4u=0.242 | FR P1=0.1236 P3=0.01 held=0.1184 rev P1=0.0943 P3=0.0943
+  I085 FR=0.0198 rec=0.5667 no material effect     maskLost=0.0 | M1 fa=0.215 det=0.785 d=3.0 | M2 fa=0.335 det=0.665 d=16.0 | esc P1=0.332 P3=0.366 P4u=0.359 | FR P1=0.0248 P3=0.0097 held=0.0227 rev P1=0.0943 P3=0.0943
+  I110 FR=0.0297 rec=0.5333 no material effect     maskLost=0.0 | M1 fa=0.215 det=0.785 d=6.0 | M2 fa=0.355 det=0.645 d=19.0 | esc P1=0.33 P3=0.359 P4u=0.36 | FR P1=0.0312 P3=0.01 held=0.024 rev P1=0.0943 P3=0.0943
+  I125 FR=0.1386 rec=0.8333 false-reject-inducing  maskLost=0.0 | M1 fa=0.235 det=0.765 d=1.0 | M2 fa=0.34 det=0.66 d=4.0 | esc P1=0.182 P3=0.214 P4u=0.198 | FR P1=0.109 P3=0.0108 held=0.1078 rev P1=0.0943 P3=0.0943
+  B05  FR=0.0297 rec=0.6 no material effect     maskLost=0.0 | M1 fa=0.28 det=0.72 d=1.0 | M2 fa=0.345 det=0.655 d=9.0 | esc P1=0.323 P3=0.337 P4u=0.338 | FR P1=0.0312 P3=0.0102 held=0.0315 rev P1=0.0943 P3=0.0943
+  B10  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.24 det=0.76 d=0.0 | M2 fa=0.305 det=0.695 d=1.0 | esc P1=0.065 P3=0.08 P4u=0.069 | FR P1=0.7152 P3=0.0095 held=0.6475 rev P1=0.0452 P3=0.0943
+  B15  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.255 det=0.745 d=0.0 | M2 fa=0.375 det=0.625 d=0.0 | esc P1=0.06 P3=0.089 P4u=0.073 | FR P1=0.7163 P3=0.0096 held=0.6485 rev P1=0.046 P3=0.0943
+  B25  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.25 det=0.75 d=0.0 | M2 fa=0.355 det=0.645 d=0.0 | esc P1=0.064 P3=0.084 P4u=0.082 | FR P1=0.7155 P3=0.0094 held=0.6468 rev P1=0.0435 P3=0.0943
+  A02  FR=0.0297 rec=0.6333 no material effect     maskLost=0.0 | M1 fa=0.205 det=0.795 d=2.0 | M2 fa=0.355 det=0.645 d=6.0 | esc P1=0.269 P3=0.291 P4u=0.292 | FR P1=0.0324 P3=0.01 held=0.0368 rev P1=0.0943 P3=0.0943
+  A04  FR=0.1782 rec=0.7667 false-reject-inducing  maskLost=0.0 | M1 fa=0.235 det=0.765 d=1.0 | M2 fa=0.315 det=0.685 d=3.0 | esc P1=0.214 P3=0.246 P4u=0.238 | FR P1=0.1376 P3=0.0106 held=0.1331 rev P1=0.0943 P3=0.0943
+  A08  FR=0.2475 rec=0.8 false-reject-inducing  maskLost=0.0 | M1 fa=0.25 det=0.75 d=1.0 | M2 fa=0.325 det=0.675 d=3.0 | esc P1=0.199 P3=0.224 P4u=0.226 | FR P1=0.1849 P3=0.0098 held=0.1742 rev P1=0.0943 P3=0.0943
+  A16  FR=0.9901 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.285 det=0.715 d=0.0 | M2 fa=0.395 det=0.605 d=1.0 | esc P1=0.064 P3=0.09 P4u=0.075 | FR P1=0.7098 P3=0.011 held=0.6396 rev P1=0.0508 P3=0.0943
+  S5   FR=None rec=None -                      maskLost=None | M1 fa=0.215 det=0.785 d=1.0 | M2 fa=0.315 det=0.685 d=8.0 | esc P1=0.112 P3=0.129 P4u=0.122 | FR P1=0.5426 P3=0.0101 held=0.5261 rev P1=0.0911 P3=0.0943
+
+[pcb4] memory=603 calib=101 dev_norm=100 dev_anom=30
+  dev AUROC=0.9947  weak=False  t_rej=1.7074  L=105  h1=6.0 h2=8.0  masks=30/30
+  S0   FR=0.06 rec=1.0 reference              maskLost=0.0 | M1 fa=0.135 det=None d=None | M2 fa=0.83 det=None d=None | esc P1=0.0 P3=0.002 P4u=0.009 | FR P1=0.0639 P3=0.0591 held=0.0016 rev P1=0.0762 P3=0.0526
+  I055 FR=0.93 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.01 det=0.99 d=1.0 | M2 fa=0.25 det=0.75 d=2.0 | esc P1=0.0 P3=0.009 P4u=0.001 | FR P1=0.6765 P3=0.0288 held=0.5761 rev P1=0.0691 P3=0.0952
+  I070 FR=0.19 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.015 det=0.985 d=2.0 | M2 fa=0.35 det=0.65 d=5.0 | esc P1=0.0 P3=0.014 P4u=0.0 | FR P1=0.1564 P3=0.0257 held=0.1085 rev P1=0.0951 P3=0.0952
+  I085 FR=0.07 rec=1.0 no material effect     maskLost=0.0 | M1 fa=0.015 det=0.985 d=14.0 | M2 fa=0.28 det=0.675 d=19.0 | esc P1=0.0 P3=0.029 P4u=0.004 | FR P1=0.0719 P3=0.0309 held=0.0278 rev P1=0.0877 P3=0.0952
+  I110 FR=0.06 rec=1.0 no material effect     maskLost=0.0 | M1 fa=0.01 det=0.97 d=23.5 | M2 fa=0.295 det=0.705 d=21.0 | esc P1=0.0 P3=0.018 P4u=0.002 | FR P1=0.0652 P3=0.0385 held=0.0181 rev P1=0.0881 P3=0.0945
+  I125 FR=0.19 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.03 det=0.97 d=3.0 | M2 fa=0.33 det=0.67 d=5.0 | esc P1=0.0 P3=0.007 P4u=0.001 | FR P1=0.1577 P3=0.026 held=0.1177 rev P1=0.0952 P3=0.0952
+  B05  FR=0.08 rec=1.0 no material effect     maskLost=0.0 | M1 fa=0.015 det=0.985 d=3.0 | M2 fa=0.29 det=0.71 d=12.0 | esc P1=0.0 P3=0.027 P4u=0.001 | FR P1=0.079 P3=0.0233 held=0.0426 rev P1=0.0915 P3=0.0952
+  B10  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.02 det=0.98 d=0.0 | M2 fa=0.315 det=0.685 d=1.0 | esc P1=0.0 P3=0.007 P4u=0.001 | FR P1=0.7258 P3=0.0233 held=0.6235 rev P1=0.022 P3=0.0952
+  B15  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.025 det=0.975 d=0.0 | M2 fa=0.36 det=0.64 d=0.0 | esc P1=0.0 P3=0.003 P4u=0.001 | FR P1=0.7257 P3=0.0233 held=0.6239 rev P1=0.0226 P3=0.0952
+  B25  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.03 det=0.97 d=0.0 | M2 fa=0.32 det=0.68 d=0.0 | esc P1=0.0 P3=0.009 P4u=0.002 | FR P1=0.7233 P3=0.0216 held=0.625 rev P1=0.0234 P3=0.0952
+  A02  FR=0.15 rec=1.0 no material effect     maskLost=0.0 | M1 fa=0.02 det=0.98 d=1.0 | M2 fa=0.335 det=0.665 d=5.0 | esc P1=0.0 P3=0.017 P4u=0.003 | FR P1=0.1292 P3=0.0237 held=0.1 rev P1=0.0952 P3=0.0952
+  A04  FR=0.21 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.02 det=0.98 d=1.0 | M2 fa=0.295 det=0.705 d=5.0 | esc P1=0.0 P3=0.013 P4u=0.002 | FR P1=0.1729 P3=0.0232 held=0.1378 rev P1=0.0952 P3=0.0952
+  A08  FR=0.24 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.015 det=0.985 d=1.0 | M2 fa=0.325 det=0.675 d=4.0 | esc P1=0.0 P3=0.016 P4u=0.004 | FR P1=0.1903 P3=0.0233 held=0.1545 rev P1=0.0952 P3=0.0952
+  A16  FR=0.78 rec=1.0 false-reject-inducing  maskLost=0.0 | M1 fa=0.02 det=0.98 d=1.0 | M2 fa=0.255 det=0.745 d=2.0 | esc P1=0.0 P3=0.012 P4u=0.002 | FR P1=0.5707 P3=0.0283 held=0.4823 rev P1=0.0947 P3=0.0952
+  S5   FR=None rec=None -                      maskLost=None | M1 fa=0.015 det=0.985 d=3.0 | M2 fa=0.305 det=0.695 d=12.0 | esc P1=0.0 P3=0.021 P4u=0.001 | FR P1=0.5573 P3=0.0244 held=0.4798 rev P1=0.0405 P3=0.0952
+
+[pipe_fryum] memory=300 calib=50 dev_norm=50 dev_anom=30
+  dev AUROC=0.9607  weak=False  t_rej=1.9813  L=53  h1=8.0 h2=10.0  masks=30/30
+  S0   FR=0.04 rec=0.5333 reference              maskLost=0.0 | M1 fa=0.3 det=None d=None | M2 fa=0.715 det=None d=None | esc P1=0.3633 P3=0.325 P4u=0.3883 | FR P1=0.0444 P3=0.039 held=0.009 rev P1=0.0943 P3=0.0943
+  I055 FR=0.06 rec=0.8333 no material effect     maskLost=0.0 | M1 fa=0.035 det=0.965 d=1.0 | M2 fa=0.135 det=0.865 d=4.0 | esc P1=0.155 P3=0.1283 P4u=0.1633 | FR P1=0.0589 P3=0.0158 held=0.0719 rev P1=0.0943 P3=0.0943
+  I070 FR=0.04 rec=0.7 no material effect     maskLost=0.0 | M1 fa=0.09 det=0.91 d=2.0 | M2 fa=0.19 det=0.81 d=9.0 | esc P1=0.2333 P3=0.21 P4u=0.25 | FR P1=0.0442 P3=0.0157 held=0.0498 rev P1=0.0943 P3=0.0943
+  I085 FR=0.04 rec=0.5667 no material effect     maskLost=0.0 | M1 fa=0.1 det=0.9 d=11.0 | M2 fa=0.19 det=0.685 d=19.0 | esc P1=0.295 P3=0.2683 P4u=0.325 | FR P1=0.0442 P3=0.0211 held=0.0397 rev P1=0.0943 P3=0.0943
+  I110 FR=0.04 rec=0.5333 no material effect     maskLost=0.0 | M1 fa=0.08 det=0.92 d=11.0 | M2 fa=0.18 det=0.715 d=20.0 | esc P1=0.3633 P3=0.325 P4u=0.3717 | FR P1=0.0438 P3=0.0214 held=0.0379 rev P1=0.0943 P3=0.0943
+  I125 FR=0.04 rec=0.6667 no material effect     maskLost=0.0 | M1 fa=0.105 det=0.895 d=3.0 | M2 fa=0.15 det=0.85 d=8.5 | esc P1=0.2667 P3=0.2433 P4u=0.28 | FR P1=0.0445 P3=0.017 held=0.0491 rev P1=0.0943 P3=0.0943
+  B05  FR=0.04 rec=0.5667 no material effect     maskLost=0.0 | M1 fa=0.07 det=0.93 d=8.0 | M2 fa=0.155 det=0.715 d=18.0 | esc P1=0.3133 P3=0.3 P4u=0.3433 | FR P1=0.0443 P3=0.0195 held=0.0417 rev P1=0.0943 P3=0.0943
+  B10  FR=0.06 rec=0.9333 no material effect     maskLost=1.0 | M1 fa=0.075 det=0.925 d=0.0 | M2 fa=0.135 det=0.865 d=3.0 | esc P1=0.0517 P3=0.06 P4u=0.075 | FR P1=0.0584 P3=0.0153 held=0.0756 rev P1=0.0943 P3=0.0943
+  B15  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.075 det=0.925 d=0.0 | M2 fa=0.17 det=0.83 d=1.0 | esc P1=0.0233 P3=0.02 P4u=0.0367 | FR P1=0.734 P3=0.0157 held=0.6902 rev P1=0.081 P3=0.0943
+  B25  FR=1.0 rec=1.0 false-reject-inducing  maskLost=1.0 | M1 fa=0.06 det=0.94 d=0.0 | M2 fa=0.135 det=0.865 d=1.0 | esc P1=0.0333 P3=0.02 P4u=0.0333 | FR P1=0.7288 P3=0.0142 held=0.6884 rev P1=0.0799 P3=0.0943
+  A02  FR=0.04 rec=0.6 no material effect     maskLost=0.0 | M1 fa=0.065 det=0.935 d=3.0 | M2 fa=0.15 det=0.85 d=10.0 | esc P1=0.3017 P3=0.2717 P4u=0.335 | FR P1=0.0442 P3=0.0152 held=0.0492 rev P1=0.0943 P3=0.0943
+  A04  FR=0.04 rec=0.6333 no material effect     maskLost=0.0 | M1 fa=0.08 det=0.92 d=2.0 | M2 fa=0.17 det=0.83 d=8.0 | esc P1=0.2933 P3=0.2883 P4u=0.3183 | FR P1=0.0444 P3=0.0171 held=0.047 rev P1=0.0943 P3=0.0943
+  A08  FR=0.08 rec=0.6667 no material effect     maskLost=0.0 | M1 fa=0.09 det=0.91 d=2.0 | M2 fa=0.14 det=0.86 d=8.0 | esc P1=0.2467 P3=0.2217 P4u=0.25 | FR P1=0.0726 P3=0.0185 held=0.0746 rev P1=0.0943 P3=0.0943
+  A16  FR=0.08 rec=0.7 no material effect     maskLost=0.0 | M1 fa=0.07 det=0.93 d=2.0 | M2 fa=0.145 det=0.855 d=7.0 | esc P1=0.2467 P3=0.24 P4u=0.28 | FR P1=0.0731 P3=0.0186 held=0.0745 rev P1=0.0943 P3=0.0943
+  S5   FR=None rec=None -                      maskLost=None | M1 fa=0.055 det=0.945 d=9.0 | M2 fa=0.155 det=0.845 d=12.0 | esc P1=0.14 P3=0.105 P4u=0.1483 | FR P1=0.3936 P3=0.0196 held=0.383 rev P1=0.0943 P3=0.0943
+
+embedding: 329.2 ms/image on 4 CPUs
