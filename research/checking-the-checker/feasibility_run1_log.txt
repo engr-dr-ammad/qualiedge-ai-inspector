@@ -1,0 +1,103 @@
+# Feasibility run 1 summary (development data only)
+# GitHub Actions run 46089531464, commit ff21132, 28 Nov 2026. Copied from the job log;
+# the full artifact (manifest.csv, feasibility.json) is attached to that run.
+# VisA_20220922.tar sha256: 2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362
+
+categories: 12  images: 10821  manifest sha256: ef881d50de25c1e879581dab96d9ed3af6a822d83e5433dd6ebed571bf9b27f2
+[candle] memory=600 calib=100 dev_norm=100 dev_anom=30
+  clean dev AUROC=0.959  t_rej=1.639  CUSUM h=6.0
+  S0: normFlag=0.050 anomRecall=0.733 zG=-0.01 preFA=0.10 miss=0.68 delay=28.5
+  S1: normFlag=0.070 anomRecall=0.800 zG=+3.60 preFA=0.06 miss=0.00 delay=1.0
+  S2: normFlag=1.000 anomRecall=1.000 zG=+17.15 preFA=0.11 miss=0.00 delay=0.0
+  S3: normFlag=1.000 anomRecall=1.000 zG=+27.59 preFA=0.07 miss=0.00 delay=0.0
+  S4: normFlag=1.000 anomRecall=1.000 zG=+17.11 preFA=0.07 miss=0.00 delay=0.0
+  S5: normFlag=nan anomRecall=nan zG=+nan preFA=0.07 miss=0.00 delay=0.0
+[capsules] memory=361 calib=60 dev_norm=61 dev_anom=30
+  clean dev AUROC=0.509  t_rej=2.668  CUSUM h=6.0
+  S0: normFlag=0.000 anomRecall=0.133 zG=-0.37 preFA=0.00 miss=1.00 delay=None
+  S1: normFlag=0.000 anomRecall=0.133 zG=+0.16 preFA=0.00 miss=1.00 delay=None
+  S2: normFlag=0.148 anomRecall=0.167 zG=+6.24 preFA=0.00 miss=0.00 delay=1.0
+  S3: normFlag=1.000 anomRecall=1.000 zG=+14.06 preFA=0.00 miss=0.00 delay=0.0
+  S4: normFlag=1.000 anomRecall=1.000 zG=+5.42 preFA=0.00 miss=0.00 delay=1.0
+  S5: normFlag=nan anomRecall=nan zG=+nan preFA=0.00 miss=0.00 delay=1.0
+[cashew] memory=300 calib=50 dev_norm=50 dev_anom=30
+  clean dev AUROC=0.934  t_rej=1.866  CUSUM h=8.0
+  S0: normFlag=0.020 anomRecall=0.633 zG=+0.14 preFA=0.02 miss=0.95 delay=10.0
+  S1: normFlag=0.140 anomRecall=0.933 zG=+0.68 preFA=0.01 miss=0.23 delay=12.0
+  S2: normFlag=0.980 anomRecall=1.000 zG=+7.61 preFA=0.03 miss=0.00 delay=1.0
+  S3: normFlag=1.000 anomRecall=1.000 zG=+24.04 preFA=0.02 miss=0.00 delay=0.0
+  S4: normFlag=1.000 anomRecall=1.000 zG=+14.23 preFA=0.01 miss=0.00 delay=0.0
+  S5: normFlag=nan anomRecall=nan zG=+nan preFA=0.04 miss=0.00 delay=0.0
+[chewinggum] memory=302 calib=50 dev_norm=50 dev_anom=30
+  clean dev AUROC=0.979  t_rej=1.943  CUSUM h=6.0
+  S0: normFlag=0.000 anomRecall=0.933 zG=-0.36 preFA=0.01 miss=0.99 delay=None
+  S1: normFlag=0.460 anomRecall=1.000 zG=+13.24 preFA=0.00 miss=0.00 delay=0.0
+  S2: normFlag=0.420 anomRecall=1.000 zG=+13.99 preFA=0.01 miss=0.00 delay=0.0
+  S3: normFlag=1.000 anomRecall=1.000 zG=+18.86 preFA=0.01 miss=0.00 delay=0.0
+  S4: normFlag=1.000 anomRecall=1.000 zG=+11.49 preFA=0.01 miss=0.00 delay=0.0
+  S5: normFlag=nan anomRecall=nan zG=+nan preFA=0.03 miss=0.00 delay=0.0
+[fryum] memory=300 calib=50 dev_norm=50 dev_anom=30
+  clean dev AUROC=0.901  t_rej=1.953  CUSUM h=8.0
+  S0: normFlag=0.000 anomRecall=0.700 zG=-0.26 preFA=0.00 miss=1.00 delay=None
+  S1: normFlag=0.060 anomRecall=0.800 zG=+1.60 preFA=0.00 miss=0.00 delay=7.0
+  S2: normFlag=1.000 anomRecall=1.000 zG=+9.24 preFA=0.00 miss=0.00 delay=0.0
+  S3: normFlag=1.000 anomRecall=1.000 zG=+20.63 preFA=0.00 miss=0.00 delay=0.0
+  S4: normFlag=1.000 anomRecall=1.000 zG=+11.59 preFA=0.00 miss=0.00 delay=0.0
+  S5: normFlag=nan anomRecall=nan zG=+nan preFA=0.00 miss=0.00 delay=1.0
+[macaroni1] memory=600 calib=100 dev_norm=100 dev_anom=30
+  clean dev AUROC=0.928  t_rej=1.838  CUSUM h=8.0
+  S0: normFlag=0.030 anomRecall=0.500 zG=+0.13 preFA=0.07 miss=0.76 delay=34.0
+  S1: normFlag=0.040 anomRecall=0.600 zG=+1.04 preFA=0.04 miss=0.00 delay=11.0
+  S2: normFlag=0.280 anomRecall=0.900 zG=+5.90 preFA=0.07 miss=0.00 delay=1.0
+  S3: normFlag=1.000 anomRecall=1.000 zG=+20.06 preFA=0.04 miss=0.00 delay=0.0
+  S4: normFlag=1.000 anomRecall=1.000 zG=+7.43 preFA=0.07 miss=0.00 delay=0.0
+  S5: normFlag=nan anomRecall=nan zG=+nan preFA=0.05 miss=0.00 delay=1.0
+[macaroni2] memory=600 calib=100 dev_norm=100 dev_anom=30
+  clean dev AUROC=0.754  t_rej=2.536  CUSUM h=8.0
+  S0: normFlag=0.000 anomRecall=0.033 zG=-0.32 preFA=0.00 miss=1.00 delay=None
+  S1: normFlag=0.000 anomRecall=0.033 zG=+0.23 preFA=0.00 miss=0.94 delay=39.5
+  S2: normFlag=0.010 anomRecall=0.067 zG=+4.18 preFA=0.00 miss=0.00 delay=2.0
+  S3: normFlag=1.000 anomRecall=1.000 zG=+11.70 preFA=0.00 miss=0.00 delay=0.0
+  S4: normFlag=1.000 anomRecall=1.000 zG=+5.43 preFA=0.00 miss=0.00 delay=1.0
+  S5: normFlag=nan anomRecall=nan zG=+nan preFA=0.00 miss=0.00 delay=3.0
+[pcb1] memory=602 calib=101 dev_norm=100 dev_anom=30
+  clean dev AUROC=0.980  t_rej=1.973  CUSUM h=8.0
+  S0: normFlag=0.020 anomRecall=0.800 zG=-0.29 preFA=0.07 miss=0.71 delay=37.0
+  S1: normFlag=0.050 anomRecall=0.867 zG=+0.79 preFA=0.06 miss=0.00 delay=9.0
+  S2: normFlag=1.000 anomRecall=1.000 zG=+9.18 preFA=0.06 miss=0.00 delay=0.0
+  S3: normFlag=1.000 anomRecall=1.000 zG=+15.34 preFA=0.10 miss=0.00 delay=0.0
+  S4: normFlag=1.000 anomRecall=1.000 zG=+7.94 preFA=0.06 miss=0.00 delay=0.0
+  S5: normFlag=nan anomRecall=nan zG=+nan preFA=0.09 miss=0.00 delay=1.0
+[pcb2] memory=601 calib=100 dev_norm=100 dev_anom=30
+  clean dev AUROC=0.938  t_rej=1.794  CUSUM h=8.0
+  S0: normFlag=0.040 anomRecall=0.767 zG=+0.13 preFA=0.01 miss=0.98 delay=45.5
+  S1: normFlag=0.060 anomRecall=0.767 zG=+1.45 preFA=0.00 miss=0.00 delay=7.0
+  S2: normFlag=1.000 anomRecall=1.000 zG=+8.84 preFA=0.00 miss=0.00 delay=0.0
+  S3: normFlag=1.000 anomRecall=1.000 zG=+15.31 preFA=0.01 miss=0.00 delay=0.0
+  S4: normFlag=1.000 anomRecall=1.000 zG=+11.37 preFA=0.01 miss=0.00 delay=0.0
+  S5: normFlag=nan anomRecall=nan zG=+nan preFA=0.00 miss=0.00 delay=1.0
+[pcb3] memory=604 calib=100 dev_norm=101 dev_anom=30
+  clean dev AUROC=0.937  t_rej=2.139  CUSUM h=6.0
+  S0: normFlag=0.030 anomRecall=0.733 zG=-0.04 preFA=0.06 miss=0.75 delay=44.0
+  S1: normFlag=0.030 anomRecall=0.733 zG=+1.19 preFA=0.06 miss=0.00 delay=6.0
+  S2: normFlag=0.970 anomRecall=1.000 zG=+10.42 preFA=0.05 miss=0.00 delay=0.0
+  S3: normFlag=1.000 anomRecall=1.000 zG=+17.80 preFA=0.06 miss=0.00 delay=0.0
+  S4: normFlag=1.000 anomRecall=1.000 zG=+13.05 preFA=0.04 miss=0.00 delay=0.0
+  S5: normFlag=nan anomRecall=nan zG=+nan preFA=0.09 miss=0.00 delay=0.0
+[pcb4] memory=603 calib=101 dev_norm=100 dev_anom=30
+  clean dev AUROC=0.999  t_rej=1.923  CUSUM h=6.0
+  S0: normFlag=0.010 anomRecall=1.000 zG=-0.18 preFA=0.14 miss=0.65 delay=37.5
+  S1: normFlag=0.010 anomRecall=1.000 zG=+0.39 preFA=0.12 miss=0.01 delay=24.0
+  S2: normFlag=0.650 anomRecall=1.000 zG=+6.02 preFA=0.07 miss=0.00 delay=1.0
+  S3: normFlag=1.000 anomRecall=1.000 zG=+16.34 preFA=0.09 miss=0.00 delay=0.0
+  S4: normFlag=1.000 anomRecall=1.000 zG=+9.21 preFA=0.12 miss=0.00 delay=0.0
+  S5: normFlag=nan anomRecall=nan zG=+nan preFA=0.08 miss=0.00 delay=1.0
+[pipe_fryum] memory=300 calib=50 dev_norm=50 dev_anom=30
+  clean dev AUROC=0.977  t_rej=1.914  CUSUM h=8.0
+  S0: normFlag=0.040 anomRecall=0.700 zG=+0.01 preFA=0.05 miss=0.88 delay=11.0
+  S1: normFlag=0.020 anomRecall=0.767 zG=+0.83 preFA=0.04 miss=0.03 delay=10.0
+  S2: normFlag=0.180 anomRecall=0.967 zG=+10.48 preFA=0.07 miss=0.00 delay=0.0
+  S3: normFlag=1.000 anomRecall=1.000 zG=+27.91 preFA=0.07 miss=0.00 delay=0.0
+  S4: normFlag=1.000 anomRecall=1.000 zG=+15.46 preFA=0.07 miss=0.00 delay=0.0
+  S5: normFlag=nan anomRecall=nan zG=+nan preFA=0.07 miss=0.00 delay=1.0
+embedding time: 164.1 ms/image on 4 CPUs
