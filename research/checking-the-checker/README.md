@@ -2,13 +2,14 @@
 
 Working title: *Checking the Checker: Cost-Constrained Drift Monitoring and Human Review for Reliable Industrial Visual Inspection*
 
-Status: **feasibility stage. No confirmatory results.** The protocol (`PROTOCOL.md`, draft 0.3) is not yet frozen.
+Status: **feasibility stage. No confirmatory results.** The protocol (`PROTOCOL.md`, draft 0.4) is not yet frozen.
 
 ## What this folder contains
 
 | File | Purpose |
 |---|---|
-| `PROTOCOL.md` | Pre-registration draft 0.3: hypotheses, policies, shift levels, metrics, freeze checklist |
+| `PROTOCOL.md` | Pre-registration draft 0.4 with full change log |
+| `feasibility_run2_log.txt` | Summary of feasibility run 2 (draft 0.3 design) |
 | `feasibility_run1_log.txt` | Summary of feasibility run 1 (draft 0.2 design, centre crop) |
 | `feasibility.py` | Feasibility study on development and calibration images only |
 | `requirements.txt` | Pinned packages (PyTorch is installed separately as a CPU build) |
@@ -27,16 +28,12 @@ defective images 30% development, 70% held-out evaluation.
 The feasibility run writes `manifest.csv` with a SHA-256 hash for every image.
 **Held-out evaluation images are never loaded or scored before the protocol is frozen.**
 
-## Feasibility questions (run 2, draft 0.3)
+## Feasibility run 3 (draft 0.4)
 
-1. Does whole-image, aspect-preserving preprocessing fix the edge-defect losses seen in run 1?
-2. Across a fixed grid of illumination, blur and alignment levels, which category-level pairs raise
-   false rejections, which reduce recall, and which have no material effect?
-3. Do any shift levels remove visible defect evidence (checked with VisA defect masks)?
-4. What are the full-stream false-warning rates of the two label-free monitors on clean streams,
-   and how fast do they react after a shift?
-5. Does the policy simulator count escapes, false rejections, holds and review load correctly,
-   with equal capacity for every policy?
+One GitHub Actions job per category. It compares 256 and 384 px input, tests the threshold re-tune
+scenario against a fixed-threshold control, simulates a hold queue with reinspection and delay,
+adds window-median monitors with a defect-prevalence robustness grid, and replaces the edge-based
+defect-evidence check with a contrast-based one.
 
 Runner timings are reported, but a GitHub-hosted runner is not an edge device.
 

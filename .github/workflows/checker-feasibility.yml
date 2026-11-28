@@ -2,6 +2,7 @@ name: Checking-the-checker feasibility (dev data only)
 
 # Feasibility study for paper 2. Uses development and calibration images only.
 # Held-out evaluation images are listed and hashed in the manifest but never scored.
+# One job per VisA category, run in parallel.
 on:
   workflow_dispatch:
   push:
@@ -13,7 +14,11 @@ on:
 jobs:
   feasibility:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        category: [candle, capsules, cashew, chewinggum, fryum, macaroni1, macaroni2, pcb1, pcb2, pcb3, pcb4, pipe_fryum]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,14 +38,12 @@ jobs:
           sha256sum data/VisA.tar | tee out/visa_tar_sha256.txt
           tar -xf data/VisA.tar -C data
           rm data/VisA.tar
-          ls data
-      - name: Run feasibility study
+      - name: Run feasibility study (${{ matrix.category }})
         working-directory: research/checking-the-checker
         run: |
           D=$(find data -maxdepth 2 -type d -name candle -printf '%h\n' | head -1)
-          echo "VisA root: $D"
-          VISA_DIR="$D" OUT_DIR=out python3 feasibility.py
+          CATEGORY=${{ matrix.category }} VISA_DIR="$D" OUT_DIR=out python3 feasibility.py
       - uses: actions/upload-artifact@v4
         with:
-          name: checker-feasibility
+          name: checker-feasibility-${{ matrix.category }}
           path: research/checking-the-checker/out/

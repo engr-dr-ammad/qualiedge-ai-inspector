@@ -1,178 +1,211 @@
-# Research protocol, draft 0.3 (not frozen)
+# Research protocol, draft 0.4 (not frozen)
 
 **Title:** Checking the Checker: Cost-Constrained Drift Monitoring and Human Review for Reliable Industrial Visual Inspection
 **Author:** Ammad Aslam, QualiEdge AI
-**Status:** proposed protocol. No confirmatory results. Items marked *(fix before freeze)* are settled in feasibility on development and calibration data. The frozen version will be dated and archived on Zenodo before any held-out evaluation.
+**Status:** proposed protocol. No confirmatory results. Items marked *(fix before freeze)* are settled on development and calibration data only. The frozen version will be dated and archived on Zenodo before any held-out evaluation.
 **Application focus:** automotive and general industrial manufacturing.
 
-Draft history: 0.1 by the author's reviewer; 0.2 after the first literature check; 0.3 after feasibility run 1 (GitHub Actions run 46089531464). Changes are listed at the end.
+All earlier feasibility results are kept in this folder (`feasibility_run1_log.txt`, `feasibility_run2_log.txt`). The change log at the end covers every draft.
 
 ## 1. Objective
 
-Find out how an industrial visual-inspection system should respond when its automatic decisions may have become unreliable because imaging conditions changed. Specifically: whether label-free drift monitoring, combined with a fixed human-review capacity, reduces wrong final decisions. Wrong decisions are of two kinds, counted separately:
+Find out when an automated visual-inspection system can no longer be trusted to make operational decisions, and whether label-free drift monitoring combined with finite human capacity improves overall outcomes. Outcomes are counted separately:
 
-- a **defective part released** (escape);
-- an **acceptable part rejected** (false rejection).
+- defective parts released (escapes);
+- good parts permanently rejected (false rejections);
+- held parts;
+- human inspections;
+- production delay.
 
-The detector stays frozen. The study is about the decision policy, not about retraining.
+The detector stays frozen.
 
 ## 2. Hypotheses
 
-These are hypotheses, not expected findings. Negative and mixed results will be reported.
+These are hypotheses, not expected findings. Negative and mixed results are reported.
 
-- **H1a, false rejection.** Under shifts classed as *false-reject-inducing* (Section 6), a drift-triggered review policy (P3) produces a lower final false-rejection rate than P1 and P4 under the same review capacity.
-- **H1b, escape.** Under shifts classed as *recall-reducing*, P3 produces a lower escape rate than P1 and P4 under the same review capacity.
-- **H2, harmless changes.** Under shifts classed as *no material effect*, P3 does not increase review use, holds or false rejections relative to P1 beyond a margin *(fix before freeze)*.
-- **H3, operational feasibility.** The full pipeline meets predefined latency and workload limits on named edge hardware. **H3 stays untested until such hardware is available.**
+**Negative finding kept from run 2.** With a fixed threshold, none of the 156 category–shift combinations reduced recall: shifts either had no material effect or raised false rejections. This result stays in the paper.
 
-P3 trades false rejections for **holds** (parts quarantined because review capacity ran out). H1a is therefore always reported together with the hold rate and throughput, never on its own.
+- **H1a, false rejection (fixed threshold).** Under shifts classed as *false-reject-inducing*, P3 gives a lower final false-rejection rate than P1 and P4, at an equal or capped hold rate, under the same human capacity.
+- **H1b, escape after operational re-tuning (revised hypothesis, developed during feasibility after run 2).** When the reject threshold is re-tuned after a shift by a pre-specified rule (Section 5), the re-tune can release defects that the original threshold would have caught. P3 then gives a lower escape rate than P1 and P4 under the same human capacity. A fixed-threshold control is always reported alongside. We make no claim about how often factories re-tune thresholds this way.
+- **H2, harmless changes (non-inferiority).** Under shifts classed as *no material effect*, P3 is non-inferior to P1:
+  - the upper 95% confidence bound of the difference in final false-rejection rate is below **1 percentage point**;
+  - the upper bound of the difference in review-plus-hold rate is below **2 percentage points**.
 
-A weighted cost analysis is **secondary**. Unit costs are fixed before the held-out run, and results are shown for several cost ratios (escape : false rejection : hold : review).
+  *Why these margins (set without looking at policy results):*
+  - 1 pp equals the design false-rejection rate at t_rej, so P3 may not double the nominal false-rejection rate on a harmless change;
+  - 2 pp is one part in a 50-part window, the smallest change a line supervisor would notice, and one fifth of the 10% review budget.
+- **H3, operational feasibility.** Latency and workload limits on named edge hardware. **Untested until such hardware is available.**
 
 ## 3. Data
 
-- Amazon VisA, all 12 categories, official archive `VisA_20220922.tar` (CC BY 4.0). SHA-256 of the archive used in run 1: `2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362`.
+- Amazon VisA, all 12 categories, archive `VisA_20220922.tar` (CC BY 4.0), SHA-256 `2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362`.
 - Split at the original-image level, seed 20261128, per category:
-  - normals: 60% memory bank / 10% calibration / 10% development / 20% held-out evaluation;
-  - defects: 30% development / 70% held-out evaluation.
-  - The split manifest (`manifest.csv`, SHA-256 `ef881d50…bf9b27f2` in run 1) lists every image with its hash.
-- **Held-out images are not loaded until the protocol is frozen.**
-- Streams are synthetic sequences of held-out images at 5% defect prevalence. Images are drawn without replacement within a stream, the shift starts at 30% of the stream, and there are 200 replicates per category and condition. VisA has about 70 held-out defects per category, so streams are short and confidence intervals will be wide; the paper states this.
-- MVTec AD is not used (non-commercial licence).
+  - normals: 60% memory / 10% calibration / 10% development / 20% held-out;
+  - defects: 30% development / 70% held-out.
+  - The manifest lists every image with its SHA-256.
+- **Held-out images are not loaded before freeze.**
+- Streams are synthetic sequences from held-out images at 5% defect prevalence, drawn without replacement, with onset at 30% of the stream and 200 replicates per category and condition.
 
-## 4. Preprocessing and detector (frozen)
+## 4. Preprocessing, resolution and detector
 
-- **Whole image, geometry kept.** Resize so the long side is 256 px, keeping the aspect ratio, and pad to 256 × 256 with constant grey (127). Shifts are applied to the image content **before** padding, so the padding is identical in every condition. Patches whose centres fall in the padding are excluded from the memory bank, from scoring and from the global descriptor.
-- **Detector.** PatchCore-style: ImageNet WideResNet-50-2 (torchvision weights), layer-2 and layer-3 patch features, fixed random projection to 384 dimensions, memory bank from a random 10% of memory-normal patches. Image score = maximum nearest-neighbour patch distance over content patches.
-- **Decision thresholds**, per category, from clean calibration normals only:
-  - **auto-reject** if score > t_rej, the 99th percentile (target false rejection 1%);
-  - otherwise **auto-pass**, unless a review policy selects the part.
-  - Target and realised false-rejection rates are both reported.
+- **Preprocessing:**
+  - aspect-preserving resize of the long side to 256 or 384 px, then grey padding to a square;
+  - shifts are applied before padding;
+  - padding patches are excluded from the memory bank, the scores and the global descriptor.
+- **Detector:** PatchCore-style, WideResNet-50-2 ImageNet weights, layer-2 and layer-3 features, random projection to 384 dimensions, random 10% memory subsample, image score = maximum patch distance.
+- **Resolution choice rule** (fixed before run 3, independent of policy outcomes):
+  - use 384 px if, averaged over all 12 categories, it improves clean development recall at t_rej or small-defect recall by **≥ 0.05**, without raising the clean M3 false-alarm probability at 5% prevalence;
+  - otherwise use 256 px.
+  - Time per image and memory are reported for both. Small defects are the lowest tercile of mask-area share within each category.
+- **Thresholds:** t_rej is the 99th percentile of clean calibration normal scores.
 
-## 5. Review policies and capacity
+## 5. Scenarios, policies and capacity
 
-All policies share the same capacity:
-- a total review budget of B × stream length, with B = 10% (primary) and 5% and 20% as sensitivity analyses;
-- a rolling cap of 2 × B × 50 reviews in any 50 consecutive parts.
+**Threshold scenarios:**
+- **Fixed (control):** t_rej throughout.
+- **Re-tune:** 10 parts after onset, the threshold is set to t′ = max(t_rej, 99th percentile of the *calibration* normals with the same shift applied). Calibration images are never evaluation images. For the S5 ramp, the re-tune uses the first ramp level.
 
-When a policy wants to review a part but capacity is used up, the part gets its automatic decision, except in the P3 case below.
+**Shared human capacity, the same for every policy.** Total inspections ≤ B × stream length, with B = 10% (primary) and 5% and 20% as sensitivity analyses. At most 2 × B × 50 inspections in any 50 consecutive parts. Live reviews and reinspections of held parts draw on this one pool.
 
-- **P1 static.** Review parts with t_band < score ≤ t_rej, where t_band is the (99 − 100B)th percentile of clean calibration scores, so clean review use ≈ B.
-- **P2 monitor only.** Same decisions as P1, warnings logged. Identical to P1 by construction; reported for transparency.
-- **P3 drift-triggered.** Without a warning, review a narrower band (the (99 − 50B)th percentile up to t_rej), which saves capacity. With an active warning:
-  - review **parts that would be auto-rejected**;
-  - if capacity is exhausted, **hold** those parts (quarantine for later review) instead of rejecting them;
-  - parts in the P1 band are still reviewed when capacity allows.
-  - P3 is run with each monitor (P3-M1, P3-M2).
-- **P4u uncertainty control.** Review parts whose log-score lies within δ of log t_rej, with δ sized for review use B on clean calibration data. No drift information.
-- **P4r random control.** Review each part with probability B. No drift information.
+**Policies:**
+- **P1 static:** review band below the threshold in force, sized for review use B on clean calibration data.
+- **P2:** decisions identical to P1; reported for transparency.
+- **P3 drift-triggered.** Outside a warning, a narrower band. During a warning, **contested** parts are escalated:
+  - fixed scenario: contested = parts above the threshold (risk of false rejection);
+  - re-tune scenario, after the re-tune: contested = parts between t_rej and t′ (risk of escape).
+  - Contested parts are reviewed if capacity allows, otherwise **held**.
+- **P4u uncertainty control:** a band around the threshold in force, sized for B, with no drift information.
+- **P4r random control:** review each part with probability B.
 
-**Hold, pause and quarantine.** Holds are counted as a separate outcome with their throughput cost. A full line-stop policy (stop when the hold rate exceeds a limit) may be added as a secondary arm *(decide before freeze)*.
+**Hold and reset rules:**
+- **Trigger:** an active monitor warning.
+- **Queue:** first in, first out, limit 10 parts. When the queue is full, the automatic decision applies.
+- **Reinspection:** at most one held part per step, from capacity left after live reviews. Accuracy equals the simulated reviewer's.
+- **Final disposition:** every held part gets one. Parts still queued at the end of the stream are reinspected afterwards and counted as post-stream inspections, with their delay.
+- **Delay:** measured in part-slots from hold to disposition.
+- **Reset:** an M3/M4 warning clears after 3 consecutive windows whose standardised median has absolute value below 0.5, and the CUSUM then restarts. M1/M2 warnings latch, as a comparison.
+- **Line-stop arm:** whether to add one is *(decided before freeze)*.
 
-**Warning reset.** In feasibility, a warning stays active to the end of the stream. A reset rule (for example, after recalibration or after m consecutive in-control windows) *(fix before freeze)*.
+## 6. Shifts and defect evidence
 
-## 6. Shifts (fixed levels, all reported)
+- **Shift levels** are fixed at 256 px and scaled with resolution, and all are reported:
+  - illumination ×0.55, 0.70, 0.85, 1.10, 1.25;
+  - blur radius 0.5, 1.0, 1.5, 2.5 px;
+  - alignment (2 px, 0.5°), (4, 1), (8, 2), (16, 3);
+  - S5 blur ramp.
+- **Effect classes** use thresholds of 0.10, at t_rej (fixed) and at t′ (re-tuned).
+- **Contrast-based defect evidence:** |mean(defect) − mean(ring)| / (std(ring) + 1) on grey levels. The ring is the mask dilated by 5 px at 256 (scaled with resolution), minus the mask. Report the median ratio after/before the shift, for all defects and for small defects.
+  - *Validation:* the measure should stay near 1 under brightness changes that do not hide defects, apart from clipping, and should fall under blur mainly for small defects.
+  - Masks are used only for this offline check, never as monitor inputs.
 
-Applied to good and defective images alike, to the content before padding:
+## 7. Monitors and false-alarm targets
 
-| Family | Levels |
-|---|---|
-| Illumination (brightness factor) | 0.55, 0.70, 0.85, 1.10, 1.25 |
-| Blur (Gaussian radius, px at 256) | 0.5, 1.0, 1.5, 2.5 |
-| Alignment (translation px, rotation °) | (2, 0.5), (4, 1), (8, 2), (16, 3) |
-| S5 gradual ramp | blur 0.5 → 1.0 → 1.5 → 2.5 in four equal stream segments |
+| Monitor | Input | Statistic |
+|---|---|---|
+| M1 | global layer-3 descriptor distance, per image | one-sided CUSUM, k = 0.5 |
+| M2 | log detector score, per image | two-sided CUSUM, k = 0.5 |
+| M3 | median of M1's input over non-overlapping windows of 10 parts | one-sided CUSUM, k = 0.5 |
+| M4 | median of M2's input over windows of 10 | two-sided CUSUM, k = 0.5 |
 
-Alignment uses reflect padding around the content before rotation and translation, so no artificial borders appear.
+**Calibration.** h is the smallest grid value with a bootstrapped stream-level false-alarm probability ≤ 5% on clean calibration normals at the category's stream length.
 
-**Effect classes** (offline, from development labels; thresholds fixed in draft 0.3 before run 2):
-- *false-reject-inducing* if the false-rejection rate at t_rej rises by 0.10 or more over clean;
-- *recall-reducing* if defect recall at t_rej drops by 0.10 or more;
-- otherwise *no material effect*.
+**The 5% target, defined precisely.** The probability of at least one false alarm in a clean development stream of the category's length with 5% randomly placed defects is ≤ 5%. Reported for every monitor:
+1. stream-level false-alarm probability at 0%, 1%, 5%, 10% and 20% defect prevalence, with random and clustered defect placement;
+2. false alarms per 1,000 parts (CUSUM restarts after each alarm);
+3. share of windows of 10 parts containing an alarm;
+4. detection rate and delay after a genuine shift onset.
 
-Each category–level pair gets its own class; no level is dropped for being unhelpful.
-
-**Defect evidence.** For each development defect with a VisA mask, compute the mean absolute Laplacian inside the mask before and after the shift (the mask is moved with alignment shifts). Report the share of defects whose evidence falls below half. Shift levels that remove evidence are reported and flagged, not tuned away.
-
-## 7. Drift monitors (label-free)
-
-- **M1 descriptor monitor.** Log of the mean standardised squared distance between the image's global layer-3 descriptor (content only) and the memory-normal mean, standardised on clean calibration normals. One-sided CUSUM, k = 0.5.
-- **M2 score monitor (comparison).** Log detector score standardised on clean calibration normals. Two-sided CUSUM, k = 0.5.
-- **Threshold h**: chosen by bootstrap from clean calibration normals for a **full-stream** false-warning probability of 5% or less at the actual stream length. The realised full-stream false-warning rate on clean development streams is reported. Calibration streams contain no defects, so defects in real streams can themselves raise warnings; the S0 results measure this.
-
-Labels are used only for offline evaluation. A warning is never described as proof that accuracy has dropped.
+**Primary monitor for P3** (rule fixed before run 3): the monitor that meets the 5% target at 5% random prevalence in the most categories. Ties go to the shorter median detection delay over shifts classed as false-reject-inducing.
 
 ## 8. Simulated reviewers
 
-Three settings:
-- perfect (upper bound);
+Three settings, all of them assumptions:
+- perfect (optimistic sensitivity case);
 - sensitivity 0.90 / specificity 0.95;
 - sensitivity 0.75 / specificity 0.90.
 
-These are assumptions, not measured inspector performance.
+## 9. Outcomes and cost
 
-## 9. Outcomes
+- **Counts:** N_E escapes, N_R permanent false rejections, N_H holds, N_I inspections (live, reinspection and post-stream), T_D total delay in part-slots, maximum queue length.
+- **Primary outcomes, tested separately:** false-rejection rate (H1a), escape rate (H1b) and hold rate (reported with both).
+- **Cost (secondary):** C = c_E·N_E + c_R·N_R + c_H·N_H + c_I·N_I + c_D·T_D.
+  - c_H covers handling and storage only, since inspection and delay are costed separately.
+  - The costs are **hypothetical**. Results are shown over a grid fixed now:
 
-**Primary (reported separately, per hypothesis):**
-- **false-rejection rate:** good parts finally rejected (auto or by a reviewer), as a share of good parts;
-- **escape rate:** defective parts finally released, as a share of defective parts.
+| Unit cost | Values |
+|---|---|
+| c_E | 20, 100, 500 |
+| c_R | 5, 10, 20 |
+| c_H | 0.5, 2, 5 |
+| c_I | 1, 3 |
+| c_D | 0, 0.01, 0.05 per part-slot |
 
-**Secondary:**
-- hold rate;
-- review use and peak 50-part load;
-- monitor full-stream false warnings (S0), detection rate and delay after onset;
-- defect-evidence loss;
-- per-category results;
-- the cost analysis.
+  - For each grid cell, report which policy has the lowest cost and by how much. No single cost ratio is chosen as representative.
 
 ## 10. Analysis
 
-- Paired streams: the same images, order, onset and seeds for every policy.
-- 95% bootstrap confidence intervals over source images within categories.
-- **Main results include all 12 categories.** A designated secondary analysis covers categories with development AUROC ≥ 0.85. In run 1 the two weak categories were capsules (0.51) and macaroni2 (0.75).
-- No held-out labels are used to choose thresholds, levels, policies or hypotheses.
+- Paired streams (same images, order, onset, seeds) for all policies and scenarios.
+- 95% bootstrap confidence intervals, resampling source images within categories.
+- Category-level results next to aggregates.
+- **All 12 categories in the main analysis.** The secondary analysis covers development AUROC ≥ 0.85; capsules and macaroni2 were weak in runs 1 and 2.
+- No held-out labels are used for any choice.
 
 ## 11. Reproducibility and hardware
 
-- Pinned packages, model weights, dataset hash, split manifest, stream generator and evaluation code.
-- Runs on GitHub Actions; results are printed to the job log as JSON as well as stored as artifacts.
-- Runner timings are labelled as not representing edge hardware.
+- **Pinned components:** packages, weights, dataset hash, manifest, stream generator, simulator.
+- **Where it runs:** one GitHub Actions job per category.
+- **Where results go:** JSON is printed to the job logs in chunks and also stored as artifacts.
+- **Timing caveat:** runner timings are not edge timings.
 
 ## 12. Prior work
 
-See draft 0.2 table. Status unchanged:
-- **Verified:** the KIT / Fraunhofer IOSB two-threshold work, the CVPR 2025 Workshops benchmark-gap paper, arXiv 2608.17775, the Int. J. Adv. Manuf. Technol. 2025 paper and arXiv 2605.24251.
-- **Reported by the reviewer and to be confirmed:**
-  - Kınalıoğlu (2026): the author's reviewer reports that it was located and verified;
-  - the self-healing PatchCore paper (2026).
+Unchanged from draft 0.3. The two items reported by the reviewer still need the author's own confirmation before citation.
 
 ## 13. Scope and limits
 
-- Traceability is discussed with reference to IATF 16949. The study does not claim compliance, use at any company, validation with real operators, or medical-device suitability.
-- Conclusions are limited to VisA, the synthetic shifts, the simulated reviewers and the hardware actually used.
+- The study does not claim:
+  - IATF 16949 compliance;
+  - use at any company;
+  - validation with real operators;
+  - medical-device suitability;
+  - that factories commonly re-tune thresholds after nuisance rejects.
+- Conclusions are limited to VisA, the synthetic shifts, the simulated reviewers and the hardware used.
 
 ## 14. Freeze checklist
 
-The protocol is frozen only when every item is shown in a feasibility run on development and calibration data:
-
-1. Whole-image, aspect-preserving preprocessing implemented and checked.
-2. Full-stream false warnings measured correctly for clean streams.
+1. Whole-image preprocessing — done in run 2; resolution chosen by the rule in Section 4 after run 3.
+2. Monitor false-alarm target met by the primary monitor, with all four metrics reported.
 3. All 12 categories retained; weak categories identified.
-4. Graded shift levels fixed in advance and all reported.
-5. Escapes and false rejections both measurable and reported separately.
-6. Review policies handle parts above t_rej (P3 reviews or holds them).
-7. Budgets, caps and comparison policies fully specified.
-8. No held-out image used for any choice.
+4. Shift levels fixed and all reported; contrast-based evidence measure validated.
+5. Escapes, false rejections, holds, inspections and delay reported separately.
+6. Hold queue, reinspection, final disposition and reset rules implemented and checked.
+7. H2 margins and the cost grid fixed (this draft); line-stop decision made.
+8. No held-out image used.
 
-## Changes from draft 0.2
+## Change log
 
-1. Title and objective now cover both error types.
-2. H1 is split into H1a (false rejection) and H1b (escape). H2 is kept, and H3 (hardware) is added as untested. The cost analysis is secondary.
-3. Centre-cropping is replaced by aspect-preserving resize and padding, with padding excluded from scoring. Run 1's crop probably removed edge defects.
-4. A fixed grid of 13 shift levels in three families plus a gradual ramp replaces single levels. Effect classes have fixed thresholds.
-5. A defect-mask evidence check is added.
-6. P3 may review, or hold, parts above t_rej during a warning. Overflow behaviour is defined for all policies, and holds are a reported outcome.
-7. P4 has an uncertainty arm and a random arm, with identical capacity limits.
-8. Monitor thresholds are set for full-stream false warnings. Clean-stream false warnings are counted over the whole stream (run 1 counted only before the nominal onset).
-9. A score-based monitor (M2) is added as a comparison.
-10. All 12 categories stay in the main analysis; the AUROC ≥ 0.85 subset is secondary.
-11. The S5 ramp is reported as a stream-level condition, with image-level fields marked not applicable instead of NaN.
+**Draft 0.1** (reviewer): original pre-registration.
+
+**Draft 0.2** (after literature check): decision bands written out, P4 controls, H2 added, prevalence fixed, MVTec AD excluded, prior-work status table.
+
+**Draft 0.3** (after feasibility run 1):
+- whole-image preprocessing replaces centre cropping;
+- 13 graded shift levels;
+- defect-mask evidence check;
+- P3 may review or hold parts above t_rej;
+- false warnings counted over the full stream;
+- M2 added;
+- all 12 categories kept;
+- H1 split into H1a and H1b;
+- H3 added.
+
+**Draft 0.4** (after feasibility run 2):
+1. H1b is redefined as escape after a pre-specified operational re-tune. A fixed-threshold control is added, and the run 2 negative finding is kept.
+2. Holds become an explicit queue: shared finite capacity, reinspection accuracy, delay, a queue limit, and final disposition of every held part.
+3. Cost model with a fixed hypothetical grid, with no double counting.
+4. Window-median monitors M3 and M4 are added. The 5% target is defined precisely; the robustness grid covers defect prevalence and clustering, plus three additional false-alarm metrics.
+5. 256 vs 384 px comparison with a pre-set choice rule.
+6. The Laplacian-based evidence check is replaced by a contrast-based measure with a validation rule.
+7. H2 margins are set and justified.
+8. Reset and hold rules are written out.
+9. Rule for choosing the primary monitor.
