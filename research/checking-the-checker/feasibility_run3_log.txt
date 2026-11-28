@@ -1,0 +1,361 @@
+# Feasibility run 3 job-log summaries (run 46141619165, commit e611be1). Policy columns: reviewer 0.90/0.95; P3 uses M3.
+categories: ['candle']  images: 1100  manifest_candle.csv sha256: 9b44d3aba92166b71f509754558f4933315018c58bc6f416314555d122747c49
+
+Downloading: "https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth" to /home/runner/.cache/torch/hub/checkpoints/wide_resnet50_2-95faca4d.pth
+
+[candle] memory=600 calib=100 dev_norm=100 dev_anom=30
+  256px: AUROC=0.9393 recall@t=0.5333 small=0.3 ms/img=366.0686 bankMB=815.625 rssMB=2755.4609 h={'M1': 8.0, 'M2': 8.0, 'M3': 3.0, 'M4': 4.0}
+    robustness 0%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.165 /1000=1.65 win=0.0165 M3: p=0.14 /1000=1.4 win=0.014 M4: p=0.07 /1000=0.7 win=0.007
+    robustness 1%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.23 /1000=2.3267 win=0.0235 M3: p=0.21 /1000=2.0792 win=0.021 M4: p=0.09 /1000=0.8911 win=0.009
+    robustness 1%_clustered  M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.21 /1000=2.1287 win=0.0215 M3: p=0.165 /1000=1.6337 win=0.0165 M4: p=0.06 /1000=0.5941 win=0.006
+    robustness 5%_random     M1: p=0.055 /1000=0.5238 win=0.0055 M2: p=0.675 /1000=8.1429 win=0.0855 M3: p=0.335 /1000=3.2381 win=0.034 M4: p=0.27 /1000=2.619 win=0.0275
+    robustness 5%_clustered  M1: p=0.415 /1000=3.9524 win=0.0415 M2: p=0.97 /1000=13.4286 win=0.123 M3: p=0.485 /1000=4.619 win=0.0485 M4: p=0.605 /1000=5.9048 win=0.062
+    robustness 10%_random    M1: p=0.15 /1000=1.3964 win=0.0141 M2: p=0.98 /1000=18.964 win=0.1864 M3: p=0.785 /1000=7.2973 win=0.0736 M4: p=0.72 /1000=7.0721 win=0.0714
+    robustness 10%_clustered M1: p=0.98 /1000=11.036 win=0.1005 M2: p=1.0 /1000=26.4865 win=0.165 M3: p=0.96 /1000=9.9099 win=0.1 M4: p=0.995 /1000=10.6306 win=0.1073
+    robustness 20%_random    M1: p=0.885 /1000=10.04 win=0.1042 M2: p=1.0 /1000=43.8 win=0.4258 M3: p=1.0 /1000=14.44 win=0.1504 M4: p=1.0 /1000=16.64 win=0.1733
+    robustness 20%_clustered M1: p=1.0 /1000=25.44 win=0.2129 M2: p=1.0 /1000=54.32 win=0.2658 M3: p=1.0 /1000=17.52 win=0.1825 M4: p=1.0 /1000=20.88 win=0.2175
+  384px: AUROC=0.9647 recall@t=0.6667 small=0.3 ms/img=1450.1352 bankMB=1856.25 rssMB=5761.0898 h={'M1': 8.0, 'M2': 8.0, 'M3': 4.0, 'M4': 4.0}
+    robustness 0%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.18 /1000=1.8 win=0.018 M3: p=0.015 /1000=0.15 win=0.0015 M4: p=0.06 /1000=0.6 win=0.006
+    robustness 1%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.27 /1000=2.6733 win=0.027 M3: p=0.005 /1000=0.0495 win=0.0005 M4: p=0.065 /1000=0.6436 win=0.0065
+    robustness 1%_clustered  M1: p=0.005 /1000=0.0495 win=0.0005 M2: p=0.225 /1000=2.3267 win=0.0235 M3: p=0.025 /1000=0.2475 win=0.0025 M4: p=0.095 /1000=0.9406 win=0.0095
+    robustness 5%_random     M1: p=0.04 /1000=0.381 win=0.004 M2: p=0.745 /1000=9.2381 win=0.0955 M3: p=0.045 /1000=0.4286 win=0.0045 M4: p=0.33 /1000=3.1429 win=0.033
+    robustness 5%_clustered  M1: p=0.375 /1000=3.5714 win=0.0375 M2: p=1.0 /1000=15.0952 win=0.133 M3: p=0.17 /1000=1.619 win=0.017 M4: p=0.745 /1000=7.1429 win=0.075
+    robustness 10%_random    M1: p=0.085 /1000=0.7658 win=0.0077 M2: p=1.0 /1000=22.1171 win=0.2182 M3: p=0.155 /1000=1.3964 win=0.0141 M4: p=0.86 /1000=7.973 win=0.0805
+    robustness 10%_clustered M1: p=1.0 /1000=11.1712 win=0.1036 M2: p=1.0 /1000=30.0901 win=0.1759 M3: p=0.94 /1000=8.5586 win=0.0864 M4: p=1.0 /1000=11.6216 win=0.1173
+    robustness 20%_random    M1: p=0.735 /1000=7.16 win=0.0746 M2: p=1.0 /1000=51.68 win=0.4946 M3: p=0.945 /1000=8.92 win=0.0929 M4: p=1.0 /1000=17.32 win=0.1804
+    robustness 20%_clustered M1: p=1.0 /1000=25.72 win=0.2117 M2: p=1.0 /1000=60.64 win=0.2742 M3: p=1.0 /1000=16.92 win=0.1762 M4: p=1.0 /1000=21.44 win=0.2233
+  S0   FR=0.04 rec=0.6667 recRT=0.6667 cls=-/- ctr=1.0/1.0 | M1 fa=0.035 det=None d=None M3 fa=0.055 det=None d=None | FIX esc P1=0.049 P3=0.08 FR P1=0.0448 P3=0.0435 hold=0.0005 dly=19.6364 | RT esc P1=0.049 P3=0.08 FR P1=0.0448 P3=0.0435 hold=0.0005
+  I055 FR=0.57 rec=1.0 recRT=0.8667 cls=false-r/no mate ctr=0.9883/0.9232 | M1 fa=0.005 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.009 P3=0.031 FR P1=0.4192 P3=0.3157 hold=0.0952 dly=58.2535 | RT esc P1=0.092 P3=0.075 FR P1=0.1003 P3=0.0993 hold=0.0952
+  I070 FR=0.06 rec=0.8667 recRT=0.7333 cls=no mate/no mate ctr=0.9916/0.9581 | M1 fa=0.005 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.095 P3=0.156 FR P1=0.0585 P3=0.0238 hold=0.0566 dly=34.6215 | RT esc P1=0.158 P3=0.108 FR P1=0.041 P3=0.0408 hold=0.0188
+  I085 FR=0.04 rec=0.7 recRT=0.6333 cls=no mate/no mate ctr=0.9981/0.9807 | M1 fa=0.015 det=1.0 d=1.0 M3 fa=0.02 det=1.0 d=8.0 | FIX esc P1=0.108 P3=0.194 FR P1=0.0449 P3=0.0211 hold=0.025 dly=21.7338 | RT esc P1=0.114 P3=0.127 FR P1=0.0335 P3=0.0323 hold=0.0048
+  I110 FR=0.04 rec=0.6333 recRT=0.6333 cls=no mate/no mate ctr=1.0131/0.9946 | M1 fa=0.0 det=1.0 d=2.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.176 P3=0.233 FR P1=0.0449 P3=0.0203 hold=0.0269 dly=24.531 | RT esc P1=0.166 P3=0.173 FR P1=0.0449 P3=0.0439 hold=0.0
+  I125 FR=0.62 rec=1.0 recRT=0.7 cls=false-r/no mate ctr=1.0965/1.1226 | M1 fa=0.005 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.01 P3=0.041 FR P1=0.4511 P3=0.3382 hold=0.0952 dly=57.779 | RT esc P1=0.168 P3=0.143 FR P1=0.081 P3=0.0795 hold=0.0952
+  B05  FR=0.08 rec=0.7667 recRT=0.6333 cls=no mate/no mate ctr=0.9845/0.8494 | M1 fa=0.005 det=1.0 d=0.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.136 P3=0.202 FR P1=0.0725 P3=0.0255 hold=0.0514 dly=27.4328 | RT esc P1=0.14 P3=0.122 FR P1=0.0425 P3=0.0417 hold=0.012
+  B10  FR=0.85 rec=1.0 recRT=0.5 cls=false-r/recall- ctr=0.9417/0.6209 | M1 fa=0.005 det=1.0 d=0.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.008 P3=0.036 FR P1=0.6153 P3=0.4773 hold=0.0952 dly=58.3105 | RT esc P1=0.222 P3=0.238 FR P1=0.0979 P3=0.0935 hold=0.0952
+  B15  FR=1.0 rec=1.0 recRT=0.3667 cls=false-r/recall- ctr=0.8626/0.4431 | M1 fa=0.005 det=1.0 d=0.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.011 P3=0.033 FR P1=0.7177 P3=0.5652 hold=0.0952 dly=58.26 | RT esc P1=0.361 P3=0.318 FR P1=0.1169 P3=0.1112 hold=0.0952
+  B25  FR=1.0 rec=1.0 recRT=0.1 cls=false-r/recall- ctr=0.7437/0.2008 | M1 fa=0.005 det=1.0 d=0.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.004 P3=0.037 FR P1=0.7175 P3=0.5622 hold=0.0952 dly=57.985 | RT esc P1=0.518 P3=0.457 FR P1=0.1187 P3=0.1127 hold=0.0952
+  A02  FR=0.07 rec=0.6667 recRT=0.5333 cls=no mate/recall- ctr=0.997/0.9665 | M1 fa=0.0 det=1.0 d=1.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.124 P3=0.184 FR P1=0.0662 P3=0.0232 hold=0.0412 dly=24.4566 | RT esc P1=0.186 P3=0.159 FR P1=0.0226 P3=0.0222 hold=0.0146
+  A04  FR=0.05 rec=0.6667 recRT=0.6 cls=no mate/no mate ctr=0.98/0.9293 | M1 fa=0.0 det=1.0 d=1.0 M3 fa=0.01 det=1.0 d=8.0 | FIX esc P1=0.138 P3=0.195 FR P1=0.0527 P3=0.0212 hold=0.0357 dly=25.764 | RT esc P1=0.145 P3=0.138 FR P1=0.0273 P3=0.0266 hold=0.011
+  A08  FR=0.13 rec=0.6333 recRT=0.6 cls=no mate/no mate ctr=0.9888/0.9679 | M1 fa=0.0 det=1.0 d=1.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.224 P3=0.279 FR P1=0.1094 P3=0.0348 hold=0.083 dly=35.3205 | RT esc P1=0.238 P3=0.238 FR P1=0.0731 P3=0.0725 hold=0.0311
+  A16  FR=1.0 rec=1.0 recRT=0.0333 cls=false-r/recall- ctr=0.987/0.9138 | M1 fa=0.02 det=1.0 d=0.0 M3 fa=0.01 det=1.0 d=8.0 | FIX esc P1=0.008 P3=0.035 FR P1=0.7183 P3=0.5648 hold=0.0952 dly=58.13 | RT esc P1=0.566 P3=0.487 FR P1=0.1322 P3=0.126 hold=0.0952
+  S5   FR=None rec=None recRT=None cls=-/- ctr=None/None | M1 fa=0.005 det=1.0 d=0.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.018 P3=0.034 FR P1=0.5281 P3=0.4135 hold=0.0952 dly=51.875 | RT esc P1=0.019 P3=0.03 FR P1=0.4269 P3=0.429 hold=0.0617
+categories: ['capsules']  images: 702  manifest_capsules.csv sha256: 34533de419491dcb54ed8827415b0a9ab77221246f6d32c70ce71604d8999bfa
+
+Downloading: "https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth" to /home/runner/.cache/torch/hub/checkpoints/wide_resnet50_2-95faca4d.pth
+
+[capsules] memory=361 calib=60 dev_norm=61 dev_anom=30
+  256px: AUROC=0.5459 recall@t=0.0667 small=0.0 ms/img=293.4954 bankMB=372.2812 rssMB=1781.7578 h={'M1': 8.0, 'M2': 8.0, 'M3': 4.0, 'M4': 4.0}
+    robustness 0%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.025 /1000=0.4918 win=0.005
+    robustness 1%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.04 /1000=0.7258 win=0.0075
+    robustness 1%_clustered  M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.005 /1000=0.0806 win=0.0008 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.025 /1000=0.4032 win=0.0042
+    robustness 5%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.015 /1000=0.2344 win=0.0025 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.025 /1000=0.3906 win=0.0042
+    robustness 5%_clustered  M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.02 /1000=0.3125 win=0.0033 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.055 /1000=0.8594 win=0.0092
+    robustness 10%_random    M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.02 /1000=0.2941 win=0.0033 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.045 /1000=0.6618 win=0.0075
+    robustness 10%_clustered M1: p=0.005 /1000=0.0735 win=0.0008 M2: p=0.05 /1000=0.7353 win=0.0083 M3: p=0.005 /1000=0.0735 win=0.0008 M4: p=0.07 /1000=1.0294 win=0.0117
+    robustness 20%_random    M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.05 /1000=0.6579 win=0.0071 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.08 /1000=1.0526 win=0.0114
+    robustness 20%_clustered M1: p=0.04 /1000=0.5263 win=0.0057 M2: p=0.125 /1000=1.6447 win=0.0179 M3: p=0.015 /1000=0.1974 win=0.0021 M4: p=0.095 /1000=1.25 win=0.0136
+  384px: AUROC=0.5142 recall@t=0.2 small=0.0 ms/img=850.3704 bankMB=812.25 rssMB=3115.4336 h={'M1': 8.0, 'M2': 8.0, 'M3': 3.0, 'M4': 4.0}
+    robustness 0%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 1%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 1%_clustered  M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.005 /1000=0.0806 win=0.0008
+    robustness 5%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 5%_clustered  M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.005 /1000=0.0781 win=0.0008 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 10%_random    M1: p=0.01 /1000=0.1471 win=0.0017 M2: p=0.015 /1000=0.2206 win=0.0025 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.005 /1000=0.0735 win=0.0008
+    robustness 10%_clustered M1: p=0.06 /1000=0.8824 win=0.01 M2: p=0.105 /1000=1.5441 win=0.0175 M3: p=0.02 /1000=0.2941 win=0.0033 M4: p=0.005 /1000=0.0735 win=0.0008
+    robustness 20%_random    M1: p=0.01 /1000=0.1316 win=0.0014 M2: p=0.065 /1000=0.8553 win=0.0093 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.015 /1000=0.1974 win=0.0021
+    robustness 20%_clustered M1: p=0.235 /1000=3.0921 win=0.0336 M2: p=0.44 /1000=5.9211 win=0.0643 M3: p=0.105 /1000=1.3816 win=0.015 M4: p=0.04 /1000=0.5263 win=0.0057
+  S0   FR=0.0 rec=0.2 recRT=0.2 cls=-/- ctr=1.0/1.0 | M1 fa=0.005 det=None d=None M3 fa=0.0 det=None d=None | FIX esc P1=0.76 P3=0.755 FR P1=0.005 P3=0.0007 hold=0.0 dly=None | RT esc P1=0.76 P3=0.755 FR P1=0.005 P3=0.0007 hold=0.0
+  I055 FR=0.0164 rec=0.2 recRT=0.1333 cls=no mate/no mate ctr=0.9739/0.9627 | M1 fa=0.0 det=1.0 d=1.0 M3 fa=0.0 det=1.0 d=10.0 | FIX esc P1=0.7517 P3=0.7517 FR P1=0.017 P3=0.008 hold=0.0113 dly=14.131 | RT esc P1=0.7883 P3=0.7217 FR P1=0.0074 P3=0.0061 hold=0.0003
+  I070 FR=0.0 rec=0.1667 recRT=0.1333 cls=no mate/no mate ctr=0.9876/0.986 | M1 fa=0.0 det=1.0 d=2.0 M3 fa=0.0 det=1.0 d=10.0 | FIX esc P1=0.775 P3=0.755 FR P1=0.0048 P3=0.0048 hold=0.0009 dly=5.5 | RT esc P1=0.7717 P3=0.785 FR P1=0.0035 P3=0.002 hold=0.0
+  I085 FR=0.0 rec=0.1667 recRT=0.1333 cls=no mate/no mate ctr=0.9937/0.9924 | M1 fa=0.0 det=1.0 d=9.0 M3 fa=0.0 det=1.0 d=20.0 | FIX esc P1=0.7667 P3=0.77 FR P1=0.0043 P3=0.0022 hold=0.0 dly=None | RT esc P1=0.7817 P3=0.7767 FR P1=0.0031 P3=0.001 hold=0.0
+  I110 FR=0.0 rec=0.2 recRT=0.2 cls=no mate/no mate ctr=1.0111/1.0095 | M1 fa=0.0 det=0.28 d=30.0 M3 fa=0.0 det=0.855 d=30.0 | FIX esc P1=0.8017 P3=0.805 FR P1=0.0044 P3=0.0021 hold=0.0 dly=None | RT esc P1=0.8017 P3=0.8067 FR P1=0.0044 P3=0.0019 hold=0.0
+  I125 FR=0.0 rec=0.2 recRT=0.2 cls=no mate/no mate ctr=1.0386/1.035 | M1 fa=0.0 det=1.0 d=3.0 M3 fa=0.0 det=1.0 d=10.0 | FIX esc P1=0.7717 P3=0.7783 FR P1=0.0051 P3=0.0049 hold=0.0013 dly=7.5882 | RT esc P1=0.77 P3=0.765 FR P1=0.0051 P3=0.0046 hold=0.0
+  B05  FR=0.0 rec=0.2 recRT=0.1333 cls=no mate/no mate ctr=1.0169/0.9673 | M1 fa=0.0 det=1.0 d=1.0 M3 fa=0.0 det=1.0 d=10.0 | FIX esc P1=0.735 P3=0.755 FR P1=0.0051 P3=0.0053 hold=0.0039 dly=13.36 | RT esc P1=0.7683 P3=0.7833 FR P1=0.0051 P3=0.0052 hold=0.0008
+  B10  FR=1.0 rec=1.0 recRT=0.1333 cls=false-r/no mate ctr=0.988/0.8723 | M1 fa=0.0 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=10.0 | FIX esc P1=0.2417 P3=0.2567 FR P1=0.7057 P3=0.4706 hold=0.1562 dly=28.27 | RT esc P1=0.65 P3=0.525 FR P1=0.1702 P3=0.1784 hold=0.1562
+  B15  FR=1.0 rec=1.0 recRT=0.0333 cls=false-r/recall- ctr=0.9463/0.7468 | M1 fa=0.0 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=10.0 | FIX esc P1=0.215 P3=0.235 FR P1=0.7046 P3=0.4707 hold=0.1562 dly=28.3 | RT esc P1=0.7017 P3=0.5383 FR P1=0.1798 P3=0.1875 hold=0.1562
+  B25  FR=1.0 rec=1.0 recRT=0.0 cls=false-r/recall- ctr=0.831/0.5826 | M1 fa=0.0 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=10.0 | FIX esc P1=0.2017 P3=0.2433 FR P1=0.703 P3=0.4702 hold=0.1562 dly=28.31 | RT esc P1=0.735 P3=0.5483 FR P1=0.1616 P3=0.1695 hold=0.1562
+  A02  FR=0.0 rec=0.1667 recRT=0.1667 cls=no mate/no mate ctr=0.9759/0.9723 | M1 fa=0.0 det=1.0 d=3.0 M3 fa=0.0 det=1.0 d=10.0 | FIX esc P1=0.775 P3=0.75 FR P1=0.0049 P3=0.0052 hold=0.0026 dly=10.6667 | RT esc P1=0.755 P3=0.7117 FR P1=0.0048 P3=0.0039 hold=0.0
+  A04  FR=0.0 rec=0.1667 recRT=0.1667 cls=no mate/no mate ctr=0.9979/1.013 | M1 fa=0.0 det=1.0 d=3.0 M3 fa=0.0 det=1.0 d=10.0 | FIX esc P1=0.7167 P3=0.73 FR P1=0.005 P3=0.0052 hold=0.002 dly=6.0 | RT esc P1=0.7133 P3=0.705 FR P1=0.0051 P3=0.004 hold=0.0
+  A08  FR=0.0328 rec=0.2 recRT=0.1333 cls=no mate/no mate ctr=0.9707/0.9877 | M1 fa=0.0 det=1.0 d=2.0 M3 fa=0.0 det=1.0 d=10.0 | FIX esc P1=0.74 P3=0.7433 FR P1=0.0274 P3=0.0106 hold=0.012 dly=11.461 | RT esc P1=0.7483 P3=0.7133 FR P1=0.0274 P3=0.0263 hold=0.0
+  A16  FR=0.8361 rec=0.8667 recRT=0.0333 cls=false-r/recall- ctr=0.9969/0.9572 | M1 fa=0.005 det=1.0 d=1.0 M3 fa=0.0 det=1.0 d=10.0 | FIX esc P1=0.2567 P3=0.3033 FR P1=0.5948 P3=0.3739 hold=0.1562 dly=27.502 | RT esc P1=0.7167 P3=0.5533 FR P1=0.1435 P3=0.1513 hold=0.1562
+  S5   FR=None rec=None recRT=None cls=-/- ctr=None/None | M1 fa=0.0 det=1.0 d=1.0 M3 fa=0.0 det=1.0 d=10.0 | FIX esc P1=0.3183 P3=0.3933 FR P1=0.5206 P3=0.3251 hold=0.1562 dly=30.015 | RT esc P1=0.345 P3=0.3833 FR P1=0.4916 P3=0.4904 hold=0.0023
+categories: ['cashew']  images: 600  manifest_cashew.csv sha256: ed35014ec4e8d8b2846dce5e0ccd51d733dec4bd2c42dd642d15efb93b6f31ae
+
+Downloading: "https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth" to /home/runner/.cache/torch/hub/checkpoints/wide_resnet50_2-95faca4d.pth
+
+[cashew] memory=300 calib=50 dev_norm=50 dev_anom=30
+  256px: AUROC=0.9087 recall@t=0.6333 small=0.6 ms/img=334.7025 bankMB=421.875 rssMB=1836.0039 h={'M1': 8.0, 'M2': 6.0, 'M3': 3.0, 'M4': 3.0}
+    robustness 0%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.565 /1000=11.9 win=0.119 M3: p=0.875 /1000=17.5 win=0.175 M4: p=0.2 /1000=4.0 win=0.04
+    robustness 1%_random     M1: p=0.03 /1000=0.5882 win=0.006 M2: p=0.81 /1000=20.6863 win=0.207 M3: p=0.875 /1000=17.2549 win=0.176 M4: p=0.235 /1000=4.6078 win=0.047
+    robustness 1%_clustered  M1: p=0.035 /1000=0.6863 win=0.007 M2: p=0.795 /1000=20.4902 win=0.199 M3: p=0.925 /1000=18.3333 win=0.187 M4: p=0.285 /1000=5.5882 win=0.057
+    robustness 5%_random     M1: p=0.18 /1000=3.3962 win=0.036 M2: p=0.975 /1000=36.9811 win=0.36 M3: p=0.975 /1000=18.4906 win=0.196 M4: p=0.53 /1000=10.0943 win=0.107
+    robustness 5%_clustered  M1: p=0.325 /1000=6.1321 win=0.065 M2: p=0.98 /1000=37.1698 win=0.315 M3: p=0.96 /1000=19.3396 win=0.205 M4: p=0.615 /1000=11.9811 win=0.127
+    robustness 10%_random    M1: p=0.475 /1000=9.375 win=0.105 M2: p=1.0 /1000=61.3393 win=0.586 M3: p=0.995 /1000=20.8036 win=0.233 M4: p=0.775 /1000=14.375 win=0.161
+    robustness 10%_clustered M1: p=0.95 /1000=19.375 win=0.198 M2: p=1.0 /1000=56.9643 win=0.386 M3: p=0.98 /1000=23.0357 win=0.258 M4: p=0.89 /1000=17.8571 win=0.2
+    robustness 20%_random    M1: p=0.935 /1000=24.2742 win=0.2467 M2: p=1.0 /1000=98.0645 win=0.7483 M3: p=1.0 /1000=32.8226 win=0.3392 M4: p=1.0 /1000=26.7742 win=0.2767
+    robustness 20%_clustered M1: p=1.0 /1000=39.9194 win=0.2758 M2: p=1.0 /1000=93.871 win=0.4108 M3: p=1.0 /1000=31.129 win=0.3217 M4: p=1.0 /1000=26.129 win=0.27
+  384px: AUROC=0.956 recall@t=0.7 small=0.7 ms/img=1059.4741 bankMB=928.125 rssMB=3403.6055 h={'M1': 8.0, 'M2': 8.0, 'M3': 3.0, 'M4': 3.0}
+    robustness 0%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.315 /1000=6.3 win=0.063 M4: p=0.015 /1000=0.3 win=0.003
+    robustness 1%_random     M1: p=0.005 /1000=0.098 win=0.001 M2: p=0.2 /1000=3.9216 win=0.04 M3: p=0.47 /1000=9.2157 win=0.094 M4: p=0.025 /1000=0.4902 win=0.005
+    robustness 1%_clustered  M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.24 /1000=4.7059 win=0.048 M3: p=0.445 /1000=8.7255 win=0.089 M4: p=0.02 /1000=0.3922 win=0.004
+    robustness 5%_random     M1: p=0.045 /1000=0.8491 win=0.009 M2: p=0.63 /1000=13.5849 win=0.142 M3: p=0.68 /1000=12.8302 win=0.136 M4: p=0.04 /1000=0.7547 win=0.008
+    robustness 5%_clustered  M1: p=0.225 /1000=4.2453 win=0.045 M2: p=0.89 /1000=18.9623 win=0.185 M3: p=0.795 /1000=15.0943 win=0.16 M4: p=0.22 /1000=4.1509 win=0.044
+    robustness 10%_random    M1: p=0.195 /1000=3.5714 win=0.04 M2: p=0.925 /1000=30.625 win=0.32 M3: p=0.91 /1000=16.9643 win=0.19 M4: p=0.26 /1000=4.6429 win=0.052
+    robustness 10%_clustered M1: p=0.885 /1000=17.0536 win=0.183 M2: p=1.0 /1000=38.3929 win=0.263 M3: p=0.97 /1000=19.1964 win=0.215 M4: p=0.835 /1000=14.9107 win=0.167
+    robustness 20%_random    M1: p=0.73 /1000=14.2742 win=0.145 M2: p=1.0 /1000=62.8226 win=0.55 M3: p=1.0 /1000=30.0 win=0.31 M4: p=0.85 /1000=16.0484 win=0.1658
+    robustness 20%_clustered M1: p=1.0 /1000=32.9032 win=0.2433 M2: p=1.0 /1000=69.5968 win=0.3142 M3: p=1.0 /1000=27.2581 win=0.2817 M4: p=1.0 /1000=22.4194 win=0.2317
+  S0   FR=0.04 rec=0.7 recRT=0.7 cls=-/- ctr=1.0/1.0 | M1 fa=0.055 det=None d=None M3 fa=0.74 det=None d=None | FIX esc P1=0.1567 P3=0.235 FR P1=0.0446 P3=0.0373 hold=0.0027 dly=6.2414 | RT esc P1=0.1567 P3=0.235 FR P1=0.0446 P3=0.0373 hold=0.0027
+  I055 FR=0.76 rec=0.9667 recRT=0.5333 cls=false-r/recall- ctr=0.9538/0.9242 | M1 fa=0.015 det=1.0 d=2.0 M3 fa=0.0 det=1.0 d=4.0 | FIX esc P1=0.0417 P3=0.1083 FR P1=0.563 P3=0.3395 hold=0.1887 dly=28.2265 | RT esc P1=0.27 P3=0.2217 FR P1=0.1605 P3=0.097 hold=0.1887
+  I070 FR=0.16 rec=0.8667 recRT=0.5333 cls=false-r/recall- ctr=0.9754/0.9572 | M1 fa=0.005 det=1.0 d=4.0 M3 fa=0.02 det=1.0 d=4.0 | FIX esc P1=0.1067 P3=0.1933 FR P1=0.1308 P3=0.0362 hold=0.1057 dly=17.4893 | RT esc P1=0.275 P3=0.1717 FR P1=0.0571 P3=0.0457 hold=0.0804
+  I085 FR=0.04 rec=0.6667 recRT=0.6 cls=no mate/no mate ctr=0.9889/0.98 | M1 fa=0.0 det=0.995 d=20.0 M3 fa=0.005 det=1.0 d=4.0 | FIX esc P1=0.1867 P3=0.2533 FR P1=0.045 P3=0.0226 hold=0.0222 dly=10.1404 | RT esc P1=0.215 P3=0.2133 FR P1=0.0343 P3=0.0322 hold=0.0048
+  I110 FR=0.1 rec=0.9333 recRT=0.6 cls=no mate/no mate ctr=1.0062/1.0496 | M1 fa=0.0 det=0.75 d=23.0 M3 fa=0.025 det=1.0 d=14.0 | FIX esc P1=0.0633 P3=0.135 FR P1=0.0879 P3=0.0427 hold=0.0401 dly=10.0094 | RT esc P1=0.2017 P3=0.1383 FR P1=0.0346 P3=0.0314 hold=0.0067
+  I125 FR=0.8 rec=1.0 recRT=0.6667 cls=false-r/no mate ctr=1.0056/1.0649 | M1 fa=0.0 det=1.0 d=2.0 M3 fa=0.0 det=1.0 d=4.0 | FIX esc P1=0.0217 P3=0.095 FR P1=0.589 P3=0.3581 hold=0.1887 dly=28.1885 | RT esc P1=0.165 P3=0.1933 FR P1=0.1634 P3=0.0989 hold=0.1887
+  B05  FR=0.14 rec=0.8667 recRT=0.6 cls=false-r/no mate ctr=0.9714/0.8277 | M1 fa=0.005 det=1.0 d=1.0 M3 fa=0.01 det=1.0 d=4.0 | FIX esc P1=0.135 P3=0.23 FR P1=0.1163 P3=0.0366 hold=0.0849 dly=15.4889 | RT esc P1=0.2883 P3=0.205 FR P1=0.0468 P3=0.0356 hold=0.0526
+  B10  FR=1.0 rec=1.0 recRT=0.5667 cls=false-r/recall- ctr=0.8786/0.5632 | M1 fa=0.0 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=4.0 | FIX esc P1=0.0283 P3=0.0867 FR P1=0.7297 P3=0.473 hold=0.1887 dly=28.695 | RT esc P1=0.2267 P3=0.2417 FR P1=0.2166 P3=0.1323 hold=0.1887
+  B15  FR=1.0 rec=1.0 recRT=0.5333 cls=false-r/recall- ctr=0.7596/0.3833 | M1 fa=0.0 det=1.0 d=0.0 M3 fa=0.01 det=1.0 d=4.0 | FIX esc P1=0.0183 P3=0.0833 FR P1=0.7297 P3=0.4722 hold=0.1887 dly=28.665 | RT esc P1=0.2667 P3=0.2667 FR P1=0.2047 P3=0.1196 hold=0.1887
+  B25  FR=1.0 rec=1.0 recRT=0.4667 cls=false-r/recall- ctr=0.5611/0.164 | M1 fa=0.005 det=1.0 d=0.0 M3 fa=0.015 det=1.0 d=4.0 | FIX esc P1=0.03 P3=0.1 FR P1=0.7283 P3=0.4718 hold=0.1887 dly=28.705 | RT esc P1=0.2833 P3=0.28 FR P1=0.2049 P3=0.1189 hold=0.1887
+  A02  FR=0.08 rec=0.8 recRT=0.6667 cls=no mate/no mate ctr=0.9856/0.9477 | M1 fa=0.005 det=1.0 d=1.0 M3 fa=0.005 det=1.0 d=4.0 | FIX esc P1=0.105 P3=0.1783 FR P1=0.0757 P3=0.0249 hold=0.0527 dly=12.8247 | RT esc P1=0.1667 P3=0.1517 FR P1=0.0409 P3=0.034 hold=0.0193
+  A04  FR=0.4 rec=0.8 recRT=0.5667 cls=false-r/recall- ctr=0.9844/0.8952 | M1 fa=0.01 det=1.0 d=1.0 M3 fa=0.015 det=1.0 d=4.0 | FIX esc P1=0.1717 P3=0.24 FR P1=0.3022 P3=0.104 hold=0.1861 dly=21.9752 | RT esc P1=0.2967 P3=0.2283 FR P1=0.1647 P3=0.1318 hold=0.1464
+  A08  FR=0.98 rec=0.9667 recRT=0.3667 cls=false-r/recall- ctr=0.9839/0.9297 | M1 fa=0.01 det=1.0 d=1.0 M3 fa=0.03 det=1.0 d=4.0 | FIX esc P1=0.0283 P3=0.1067 FR P1=0.7158 P3=0.4611 hold=0.1887 dly=28.8175 | RT esc P1=0.3117 P3=0.29 FR P1=0.2414 P3=0.1569 hold=0.1887
+  A16  FR=1.0 rec=1.0 recRT=0.1 cls=false-r/recall- ctr=0.9773/0.8839 | M1 fa=0.01 det=1.0 d=1.0 M3 fa=0.01 det=1.0 d=4.0 | FIX esc P1=0.0233 P3=0.0933 FR P1=0.7292 P3=0.4723 hold=0.1887 dly=28.69 | RT esc P1=0.4383 P3=0.3833 FR P1=0.2476 P3=0.1633 hold=0.1887
+  S5   FR=None rec=None recRT=None cls=-/- ctr=None/None | M1 fa=0.005 det=1.0 d=1.0 M3 fa=0.01 det=1.0 d=4.0 | FIX esc P1=0.0417 P3=0.115 FR P1=0.5689 P3=0.3567 hold=0.1887 dly=26.981 | RT esc P1=0.0417 P3=0.0933 FR P1=0.5392 P3=0.5263 hold=0.0172
+categories: ['macaroni1']  images: 1100  manifest_macaroni1.csv sha256: 24c73286b5f7c3a0a19e8c1468ccafcdadca204fda4db79791167d101204b297
+
+Downloading: "https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth" to /home/runner/.cache/torch/hub/checkpoints/wide_resnet50_2-95faca4d.pth
+
+[macaroni1] memory=600 calib=100 dev_norm=100 dev_anom=30
+  256px: AUROC=0.906 recall@t=0.2333 small=0.1818 ms/img=343.0449 bankMB=618.75 rssMB=2353.0273 h={'M1': 8.0, 'M2': 8.0, 'M3': 4.0, 'M4': 5.0}
+    robustness 0%_random     M1: p=0.12 /1000=1.2 win=0.012 M2: p=0.005 /1000=0.05 win=0.0005 M3: p=0.205 /1000=2.05 win=0.0205 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 1%_random     M1: p=0.09 /1000=0.8911 win=0.009 M2: p=0.005 /1000=0.0495 win=0.0005 M3: p=0.185 /1000=1.8317 win=0.0185 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 1%_clustered  M1: p=0.07 /1000=0.6931 win=0.007 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.19 /1000=1.8812 win=0.019 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 5%_random     M1: p=0.08 /1000=0.7619 win=0.008 M2: p=0.045 /1000=0.4286 win=0.0045 M3: p=0.345 /1000=3.2857 win=0.0345 M4: p=0.005 /1000=0.0476 win=0.0005
+    robustness 5%_clustered  M1: p=0.165 /1000=1.5714 win=0.0165 M2: p=0.465 /1000=4.4286 win=0.0465 M3: p=0.365 /1000=3.4762 win=0.0365 M4: p=0.09 /1000=0.8571 win=0.009
+    robustness 10%_random    M1: p=0.2 /1000=1.8018 win=0.0182 M2: p=0.195 /1000=1.7568 win=0.0177 M3: p=0.605 /1000=5.5856 win=0.0564 M4: p=0.05 /1000=0.4505 win=0.0045
+    robustness 10%_clustered M1: p=0.425 /1000=3.964 win=0.04 M2: p=1.0 /1000=13.1982 win=0.1145 M3: p=0.72 /1000=6.6216 win=0.0668 M4: p=0.735 /1000=6.6216 win=0.0668
+    robustness 20%_random    M1: p=0.355 /1000=3.0 win=0.0312 M2: p=0.79 /1000=8.76 win=0.0912 M3: p=0.985 /1000=9.48 win=0.0988 M4: p=0.765 /1000=6.4 win=0.0667
+    robustness 20%_clustered M1: p=0.95 /1000=8.92 win=0.0929 M2: p=1.0 /1000=30.24 win=0.2258 M3: p=1.0 /1000=9.92 win=0.1033 M4: p=1.0 /1000=14.28 win=0.1487
+  384px: AUROC=0.9467 recall@t=0.1333 small=0.0 ms/img=1092.537 bankMB=1350.0 rssMB=4439.7305 h={'M1': 6.0, 'M2': 8.0, 'M3': 4.0, 'M4': 4.0}
+    robustness 0%_random     M1: p=0.585 /1000=6.85 win=0.0685 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.25 /1000=2.5 win=0.025 M4: p=0.01 /1000=0.1 win=0.001
+    robustness 1%_random     M1: p=0.475 /1000=5.3465 win=0.0535 M2: p=0.01 /1000=0.099 win=0.001 M3: p=0.235 /1000=2.3267 win=0.0235 M4: p=0.035 /1000=0.3465 win=0.0035
+    robustness 1%_clustered  M1: p=0.575 /1000=6.6832 win=0.0675 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.25 /1000=2.4752 win=0.025 M4: p=0.02 /1000=0.2475 win=0.0025
+    robustness 5%_random     M1: p=0.6 /1000=6.7143 win=0.0705 M2: p=0.035 /1000=0.3333 win=0.0035 M3: p=0.25 /1000=2.381 win=0.025 M4: p=0.075 /1000=0.7143 win=0.0075
+    robustness 5%_clustered  M1: p=0.575 /1000=6.4286 win=0.0675 M2: p=0.73 /1000=6.9524 win=0.073 M3: p=0.285 /1000=2.7143 win=0.0285 M4: p=0.42 /1000=4.0 win=0.042
+    robustness 10%_random    M1: p=0.62 /1000=6.7568 win=0.0682 M2: p=0.275 /1000=2.5225 win=0.0255 M3: p=0.43 /1000=3.9189 win=0.0395 M4: p=0.3 /1000=2.7928 win=0.0282
+    robustness 10%_clustered M1: p=0.59 /1000=6.3063 win=0.0627 M2: p=1.0 /1000=17.6126 win=0.1295 M3: p=0.43 /1000=3.8739 win=0.0391 M4: p=0.995 /1000=9.8198 win=0.0991
+    robustness 20%_random    M1: p=0.695 /1000=6.92 win=0.0721 M2: p=0.96 /1000=14.08 win=0.1446 M3: p=0.745 /1000=6.04 win=0.0629 M4: p=1.0 /1000=11.64 win=0.1212
+    robustness 20%_clustered M1: p=0.725 /1000=7.48 win=0.0775 M2: p=1.0 /1000=38.48 win=0.2358 M3: p=0.755 /1000=6.24 win=0.065 M4: p=1.0 /1000=19.04 win=0.1983
+  S0   FR=0.0 rec=0.1333 recRT=0.1333 cls=-/- ctr=1.0/1.0 | M1 fa=0.555 det=None d=None M3 fa=0.37 det=None d=None | FIX esc P1=0.344 P3=0.378 FR P1=0.004 P3=0.0018 hold=0.0 dly=None | RT esc P1=0.344 P3=0.378 FR P1=0.004 P3=0.0018 hold=0.0
+  I055 FR=0.0 rec=0.4667 recRT=0.4667 cls=no mate/no mate ctr=0.9684/0.9636 | M1 fa=0.15 det=1.0 d=1.0 M3 fa=0.01 det=1.0 d=8.0 | FIX esc P1=0.387 P3=0.443 FR P1=0.0049 P3=0.004 hold=0.0117 dly=27.2195 | RT esc P1=0.387 P3=0.443 FR P1=0.0049 P3=0.004 hold=0.0117
+  I070 FR=0.0 rec=0.3 recRT=0.3 cls=no mate/no mate ctr=0.9837/0.9794 | M1 fa=0.205 det=1.0 d=1.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.394 P3=0.386 FR P1=0.0046 P3=0.0036 hold=0.0042 dly=15.3371 | RT esc P1=0.394 P3=0.386 FR P1=0.0046 P3=0.0036 hold=0.0042
+  I085 FR=0.0 rec=0.1333 recRT=0.1333 cls=no mate/no mate ctr=0.9935/0.9917 | M1 fa=0.17 det=1.0 d=6.0 M3 fa=0.01 det=1.0 d=18.0 | FIX esc P1=0.376 P3=0.346 FR P1=0.0042 P3=0.0029 hold=0.0002 dly=4.5 | RT esc P1=0.36 P3=0.334 FR P1=0.0039 P3=0.0025 hold=0.0
+  I110 FR=0.0 rec=0.2667 recRT=0.2667 cls=no mate/no mate ctr=0.9893/1.0075 | M1 fa=0.16 det=1.0 d=7.5 M3 fa=0.02 det=1.0 d=18.0 | FIX esc P1=0.345 P3=0.331 FR P1=0.0043 P3=0.0034 hold=0.0006 dly=8.6667 | RT esc P1=0.345 P3=0.331 FR P1=0.0043 P3=0.0034 hold=0.0006
+  I125 FR=0.0 rec=0.4667 recRT=0.4667 cls=no mate/no mate ctr=1.0081/1.0257 | M1 fa=0.115 det=1.0 d=1.0 M3 fa=0.015 det=1.0 d=8.0 | FIX esc P1=0.36 P3=0.395 FR P1=0.0047 P3=0.004 hold=0.009 dly=22.1053 | RT esc P1=0.36 P3=0.359 FR P1=0.0047 P3=0.0043 hold=0.0
+  B05  FR=0.0 rec=0.2333 recRT=0.2333 cls=no mate/no mate ctr=0.9352/0.8719 | M1 fa=0.19 det=1.0 d=1.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.474 P3=0.489 FR P1=0.0046 P3=0.0037 hold=0.0044 dly=20.3478 | RT esc P1=0.474 P3=0.489 FR P1=0.0046 P3=0.0037 hold=0.0044
+  B10  FR=0.99 rec=1.0 recRT=0.5 cls=false-r/no mate ctr=0.8263/0.6515 | M1 fa=0.23 det=1.0 d=0.0 M3 fa=0.04 det=1.0 d=8.0 | FIX esc P1=0.084 P3=0.145 FR P1=0.6986 P3=0.5333 hold=0.0952 dly=57.0575 | RT esc P1=0.377 P3=0.374 FR P1=0.1056 P3=0.0969 hold=0.0952
+  B15  FR=1.0 rec=1.0 recRT=0.2667 cls=false-r/no mate ctr=0.6834/0.4696 | M1 fa=0.21 det=1.0 d=0.0 M3 fa=0.04 det=1.0 d=8.0 | FIX esc P1=0.074 P3=0.127 FR P1=0.7048 P3=0.5375 hold=0.0952 dly=56.91 | RT esc P1=0.489 P3=0.458 FR P1=0.1057 P3=0.0973 hold=0.0952
+  B25  FR=1.0 rec=1.0 recRT=0.0 cls=false-r/recall- ctr=0.5368/0.3326 | M1 fa=0.17 det=1.0 d=0.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.076 P3=0.146 FR P1=0.7059 P3=0.5383 hold=0.0952 dly=56.57 | RT esc P1=0.65 P3=0.603 FR P1=0.101 P3=0.0951 hold=0.0952
+  A02  FR=0.0 rec=0.2333 recRT=0.2333 cls=no mate/no mate ctr=0.9617/0.8861 | M1 fa=0.2 det=1.0 d=3.0 M3 fa=0.03 det=1.0 d=8.0 | FIX esc P1=0.446 P3=0.44 FR P1=0.0044 P3=0.0039 hold=0.0024 dly=17.8039 | RT esc P1=0.446 P3=0.44 FR P1=0.0044 P3=0.0039 hold=0.0024
+  A04  FR=0.0 rec=0.2 recRT=0.2 cls=no mate/no mate ctr=0.9656/0.9993 | M1 fa=0.18 det=1.0 d=3.0 M3 fa=0.035 det=1.0 d=8.0 | FIX esc P1=0.451 P3=0.431 FR P1=0.0042 P3=0.0036 hold=0.0031 dly=17.9385 | RT esc P1=0.451 P3=0.431 FR P1=0.0042 P3=0.0036 hold=0.0031
+  A08  FR=0.0 rec=0.3 recRT=0.0667 cls=no mate/no mate ctr=0.9735/0.9254 | M1 fa=0.185 det=1.0 d=2.0 M3 fa=0.02 det=1.0 d=8.0 | FIX esc P1=0.447 P3=0.451 FR P1=0.0046 P3=0.0037 hold=0.0056 dly=19.4746 | RT esc P1=0.495 P3=0.329 FR P1=0.004 P3=0.0035 hold=0.0012
+  A16  FR=0.29 rec=0.5 recRT=0.0 cls=false-r/recall- ctr=0.9589/0.8981 | M1 fa=0.185 det=1.0 d=1.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.382 P3=0.433 FR P1=0.2099 P3=0.1109 hold=0.0952 dly=47.953 | RT esc P1=0.68 P3=0.546 FR P1=0.0326 P3=0.0336 hold=0.0949
+  S5   FR=None rec=None recRT=None cls=-/- ctr=None/None | M1 fa=0.15 det=1.0 d=1.0 M3 fa=0.03 det=1.0 d=8.0 | FIX esc P1=0.124 P3=0.172 FR P1=0.5261 P3=0.398 hold=0.0952 dly=50.8485 | RT esc P1=0.124 P3=0.172 FR P1=0.5261 P3=0.398 hold=0.0952
+categories: ['macaroni2']  images: 1100  manifest_macaroni2.csv sha256: 96d669f7fa11b23ee56b47299e25d91f9bbe491b0aabbaf736b3493e50b0da37
+
+Downloading: "https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth" to /home/runner/.cache/torch/hub/checkpoints/wide_resnet50_2-95faca4d.pth
+
+[macaroni2] memory=600 calib=100 dev_norm=100 dev_anom=30
+  256px: AUROC=0.7113 recall@t=0.0 small=0.0 ms/img=395.8978 bankMB=618.75 rssMB=2362.4648 h={'M1': 8.0, 'M2': 8.0, 'M3': 3.0, 'M4': 4.0}
+    robustness 0%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 1%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 1%_clustered  M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.005 /1000=0.0495 win=0.0005 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.01 /1000=0.099 win=0.001
+    robustness 5%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 5%_clustered  M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 10%_random    M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 10%_clustered M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.005 /1000=0.045 win=0.0005 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 20%_random    M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 20%_clustered M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.0 /1000=0.0 win=0.0
+  384px: AUROC=0.7207 recall@t=0.0 small=0.0 ms/img=1587.999 bankMB=1350.0 rssMB=4515.6562 h={'M1': 8.0, 'M2': 8.0, 'M3': 4.0, 'M4': 4.0}
+    robustness 0%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.185 /1000=1.85 win=0.0185
+    robustness 1%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.015 /1000=0.1485 win=0.0015 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.155 /1000=1.5347 win=0.0155
+    robustness 1%_clustered  M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.025 /1000=0.2475 win=0.0025 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.19 /1000=1.8812 win=0.019
+    robustness 5%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.01 /1000=0.0952 win=0.001 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.075 /1000=0.7143 win=0.0075
+    robustness 5%_clustered  M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.105 /1000=1.0 win=0.0105
+    robustness 10%_random    M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.055 /1000=0.4955 win=0.005
+    robustness 10%_clustered M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.02 /1000=0.1802 win=0.0018 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.07 /1000=0.6306 win=0.0064
+    robustness 20%_random    M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.03 /1000=0.24 win=0.0025
+    robustness 20%_clustered M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.005 /1000=0.04 win=0.0004 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.06 /1000=0.48 win=0.005
+  S0   FR=0.0 rec=0.0 recRT=0.0 cls=-/- ctr=1.0/1.0 | M1 fa=0.0 det=None d=None M3 fa=0.0 det=None d=None | FIX esc P1=0.804 P3=0.885 FR P1=0.0006 P3=0.0 hold=0.0 dly=None | RT esc P1=0.804 P3=0.885 FR P1=0.0006 P3=0.0 hold=0.0
+  I055 FR=0.0 rec=0.0333 recRT=0.0333 cls=no mate/no mate ctr=0.9697/0.9394 | M1 fa=0.0 det=1.0 d=2.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.644 P3=0.646 FR P1=0.0047 P3=0.004 hold=0.0004 dly=10.125 | RT esc P1=0.644 P3=0.646 FR P1=0.0047 P3=0.004 hold=0.0004
+  I070 FR=0.0 rec=0.0 recRT=0.0 cls=no mate/no mate ctr=0.9856/0.9686 | M1 fa=0.0 det=1.0 d=4.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.731 P3=0.756 FR P1=0.002 P3=0.0012 hold=0.0 dly=None | RT esc P1=0.731 P3=0.756 FR P1=0.002 P3=0.0012 hold=0.0
+  I085 FR=0.0 rec=0.0 recRT=0.0 cls=no mate/no mate ctr=0.9936/0.985 | M1 fa=0.0 det=0.995 d=35.0 M3 fa=0.0 det=1.0 d=28.0 | FIX esc P1=0.782 P3=0.829 FR P1=0.0009 P3=0.0008 hold=0.0 dly=None | RT esc P1=0.782 P3=0.829 FR P1=0.0009 P3=0.0008 hold=0.0
+  I110 FR=0.0 rec=0.0 recRT=0.0 cls=no mate/no mate ctr=0.9972/1.0028 | M1 fa=0.0 det=0.275 d=50.0 M3 fa=0.0 det=1.0 d=38.0 | FIX esc P1=0.763 P3=0.815 FR P1=0.001 P3=0.0006 hold=0.0 dly=None | RT esc P1=0.762 P3=0.814 FR P1=0.0008 P3=0.0006 hold=0.0
+  I125 FR=0.0 rec=0.2 recRT=0.0667 cls=no mate/no mate ctr=0.7191/1.0288 | M1 fa=0.0 det=1.0 d=3.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.541 P3=0.567 FR P1=0.0038 P3=0.0034 hold=0.0003 dly=8.0 | RT esc P1=0.629 P3=0.659 FR P1=0.0024 P3=0.0024 hold=0.0
+  B05  FR=0.0 rec=0.0 recRT=0.0 cls=no mate/no mate ctr=0.9113/0.8775 | M1 fa=0.0 det=1.0 d=3.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.743 P3=0.755 FR P1=0.0039 P3=0.0036 hold=0.0 dly=None | RT esc P1=0.743 P3=0.755 FR P1=0.0039 P3=0.0036 hold=0.0
+  B10  FR=0.92 rec=1.0 recRT=0.0 cls=false-r/no mate ctr=0.7777/0.6267 | M1 fa=0.0 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.241 P3=0.284 FR P1=0.6502 P3=0.4849 hold=0.0952 dly=55.572 | RT esc P1=0.738 P3=0.684 FR P1=0.0911 P3=0.0862 hold=0.0952
+  B15  FR=1.0 rec=1.0 recRT=0.1 cls=false-r/no mate ctr=0.7282/0.4185 | M1 fa=0.0 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.241 P3=0.28 FR P1=0.7046 P3=0.5256 hold=0.0952 dly=55.17 | RT esc P1=0.703 P3=0.641 FR P1=0.1309 P3=0.1253 hold=0.0952
+  B25  FR=1.0 rec=1.0 recRT=0.2333 cls=false-r/false-r ctr=0.6634/0.2514 | M1 fa=0.0 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.239 P3=0.281 FR P1=0.7047 P3=0.5258 hold=0.0952 dly=55.185 | RT esc P1=0.634 P3=0.574 FR P1=0.1742 P3=0.1691 hold=0.0952
+  A02  FR=0.0 rec=0.0 recRT=0.0 cls=no mate/no mate ctr=0.9585/0.9658 | M1 fa=0.0 det=1.0 d=13.0 M3 fa=0.0 det=1.0 d=18.0 | FIX esc P1=0.759 P3=0.787 FR P1=0.0024 P3=0.0021 hold=0.0 dly=None | RT esc P1=0.759 P3=0.787 FR P1=0.0024 P3=0.0021 hold=0.0
+  A04  FR=0.0 rec=0.0 recRT=0.0 cls=no mate/no mate ctr=0.9551/0.9222 | M1 fa=0.0 det=1.0 d=18.0 M3 fa=0.0 det=1.0 d=18.0 | FIX esc P1=0.76 P3=0.791 FR P1=0.0025 P3=0.0024 hold=0.0 dly=None | RT esc P1=0.777 P3=0.812 FR P1=0.0024 P3=0.0023 hold=0.0
+  A08  FR=0.0 rec=0.0333 recRT=0.0333 cls=no mate/no mate ctr=0.9536/0.977 | M1 fa=0.0 det=1.0 d=13.0 M3 fa=0.0 det=1.0 d=18.0 | FIX esc P1=0.738 P3=0.785 FR P1=0.0044 P3=0.0034 hold=0.0 dly=12.0 | RT esc P1=0.83 P3=0.869 FR P1=0.0024 P3=0.0019 hold=0.0
+  A16  FR=0.21 rec=0.2333 recRT=0.0333 cls=false-r/no mate ctr=0.9638/0.9541 | M1 fa=0.0 det=1.0 d=6.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.701 P3=0.758 FR P1=0.1515 P3=0.0414 hold=0.091 dly=33.477 | RT esc P1=0.817 P3=0.806 FR P1=0.0312 P3=0.0316 hold=0.054
+  S5   FR=None rec=None recRT=None cls=-/- ctr=None/None | M1 fa=0.0 det=1.0 d=3.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.359 P3=0.39 FR P1=0.5092 P3=0.3553 hold=0.0952 dly=46.7215 | RT esc P1=0.359 P3=0.39 FR P1=0.5092 P3=0.3553 hold=0.0952
+categories: ['pcb1']  images: 1104  manifest_pcb1.csv sha256: 35536345bd4d21d60780332248ca6142a714652cd2e64ba2237aec5dbd5699c1
+
+Downloading: "https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth" to /home/runner/.cache/torch/hub/checkpoints/wide_resnet50_2-95faca4d.pth
+
+[pcb1] memory=602 calib=101 dev_norm=100 dev_anom=30
+  256px: AUROC=0.9767 recall@t=0.4667 small=0.2 ms/img=308.8639 bankMB=677.25 rssMB=2425.5703 h={'M1': 8.0, 'M2': 8.0, 'M3': 5.0, 'M4': 5.0}
+    robustness 0%_random     M1: p=0.325 /1000=3.35 win=0.0335 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.725 /1000=7.95 win=0.0795 M4: p=0.215 /1000=2.2 win=0.022
+    robustness 1%_random     M1: p=0.48 /1000=5.198 win=0.0525 M2: p=0.15 /1000=1.4851 win=0.015 M3: p=0.83 /1000=8.8614 win=0.0895 M4: p=0.165 /1000=1.6337 win=0.0165
+    robustness 1%_clustered  M1: p=0.455 /1000=4.802 win=0.0485 M2: p=0.195 /1000=1.9307 win=0.0195 M3: p=0.76 /1000=7.9703 win=0.0805 M4: p=0.2 /1000=1.9802 win=0.02
+    robustness 5%_random     M1: p=0.81 /1000=10.5238 win=0.1105 M2: p=0.81 /1000=11.1905 win=0.1155 M3: p=0.97 /1000=12.0 win=0.126 M4: p=0.49 /1000=4.6667 win=0.049
+    robustness 5%_clustered  M1: p=1.0 /1000=13.2857 win=0.1355 M2: p=0.98 /1000=14.8571 win=0.1125 M3: p=0.99 /1000=13.9048 win=0.146 M4: p=0.775 /1000=7.619 win=0.08
+    robustness 10%_random    M1: p=1.0 /1000=20.3604 win=0.2045 M2: p=0.99 /1000=23.9189 win=0.2223 M3: p=1.0 /1000=18.2883 win=0.1845 M4: p=0.935 /1000=9.3694 win=0.0945
+    robustness 10%_clustered M1: p=1.0 /1000=26.5315 win=0.1845 M2: p=1.0 /1000=33.1982 win=0.1591 M3: p=1.0 /1000=18.5586 win=0.1873 M4: p=1.0 /1000=11.982 win=0.1209
+    robustness 20%_random    M1: p=1.0 /1000=42.08 win=0.4221 M2: p=1.0 /1000=56.76 win=0.4996 M3: p=1.0 /1000=30.44 win=0.3171 M4: p=1.0 /1000=18.96 win=0.1975
+    robustness 20%_clustered M1: p=1.0 /1000=49.04 win=0.2792 M2: p=1.0 /1000=67.24 win=0.2575 M3: p=1.0 /1000=27.2 win=0.2833 M4: p=1.0 /1000=21.6 win=0.225
+  384px: AUROC=0.991 recall@t=0.8 small=0.5 ms/img=1088.7125 bankMB=1523.8125 rssMB=4804.3086 h={'M1': 8.0, 'M2': 8.0, 'M3': 5.0, 'M4': 5.0}
+    robustness 0%_random     M1: p=0.125 /1000=1.25 win=0.0125 M2: p=0.0 /1000=0.0 win=0.0 M3: p=0.235 /1000=2.45 win=0.0245 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 1%_random     M1: p=0.185 /1000=1.8317 win=0.0185 M2: p=0.175 /1000=1.7327 win=0.0175 M3: p=0.275 /1000=2.7723 win=0.028 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 1%_clustered  M1: p=0.13 /1000=1.2871 win=0.013 M2: p=0.17 /1000=1.6832 win=0.017 M3: p=0.255 /1000=2.5248 win=0.0255 M4: p=0.005 /1000=0.0495 win=0.0005
+    robustness 5%_random     M1: p=0.51 /1000=5.4286 win=0.057 M2: p=0.74 /1000=9.5714 win=0.099 M3: p=0.495 /1000=5.0476 win=0.053 M4: p=0.02 /1000=0.1905 win=0.002
+    robustness 5%_clustered  M1: p=0.985 /1000=10.7619 win=0.111 M2: p=1.0 /1000=17.6667 win=0.1145 M3: p=0.77 /1000=8.0476 win=0.0845 M4: p=0.435 /1000=4.1429 win=0.0435
+    robustness 10%_random    M1: p=0.855 /1000=11.3964 win=0.115 M2: p=1.0 /1000=25.6757 win=0.2405 M3: p=0.9 /1000=10.1802 win=0.1027 M4: p=0.075 /1000=0.6757 win=0.0068
+    robustness 10%_clustered M1: p=1.0 /1000=21.5315 win=0.1477 M2: p=1.0 /1000=38.7838 win=0.1623 M3: p=1.0 /1000=13.4234 win=0.1355 M4: p=1.0 /1000=10.0901 win=0.1018
+    robustness 20%_random    M1: p=1.0 /1000=31.32 win=0.3167 M2: p=1.0 /1000=64.28 win=0.5417 M3: p=1.0 /1000=21.52 win=0.2242 M4: p=0.95 /1000=9.4 win=0.0979
+    robustness 20%_clustered M1: p=1.0 /1000=44.76 win=0.2542 M2: p=1.0 /1000=79.8 win=0.2679 M3: p=1.0 /1000=22.2 win=0.2313 M4: p=1.0 /1000=20.0 win=0.2083
+  S0   FR=0.0 rec=0.8 recRT=0.8 cls=-/- ctr=1.0/1.0 | M1 fa=0.435 det=None d=None M3 fa=0.505 det=None d=None | FIX esc P1=0.061 P3=0.092 FR P1=0.0036 P3=0.0016 hold=0.0 dly=None | RT esc P1=0.061 P3=0.092 FR P1=0.0036 P3=0.0016 hold=0.0
+  I055 FR=0.96 rec=1.0 recRT=0.8 cls=false-r/no mate ctr=0.9818/0.9825 | M1 fa=0.08 det=1.0 d=0.0 M3 fa=0.095 det=1.0 d=8.0 | FIX esc P1=0.017 P3=0.043 FR P1=0.6793 P3=0.5095 hold=0.0952 dly=56.7795 | RT esc P1=0.127 P3=0.13 FR P1=0.0959 P3=0.0833 hold=0.0952
+  I070 FR=0.14 rec=0.9667 recRT=0.8 cls=false-r/no mate ctr=0.9898/0.9905 | M1 fa=0.1 det=1.0 d=1.0 M3 fa=0.05 det=1.0 d=8.0 | FIX esc P1=0.029 P3=0.091 FR P1=0.1047 P3=0.0318 hold=0.0923 dly=39.7637 | RT esc P1=0.144 P3=0.05 FR P1=0.0192 P3=0.0209 hold=0.0788
+  I085 FR=0.0 rec=0.8333 recRT=0.7 cls=no mate/recall- ctr=0.9959/0.9962 | M1 fa=0.09 det=1.0 d=1.0 M3 fa=0.07 det=1.0 d=8.0 | FIX esc P1=0.112 P3=0.167 FR P1=0.0053 P3=0.004 hold=0.0158 dly=21.4699 | RT esc P1=0.12 P3=0.094 FR P1=0.0051 P3=0.0032 hold=0.0002
+  I110 FR=0.02 rec=0.8333 recRT=0.7 cls=no mate/recall- ctr=0.9548/1.0017 | M1 fa=0.175 det=1.0 d=6.0 M3 fa=0.14 det=1.0 d=18.0 | FIX esc P1=0.082 P3=0.118 FR P1=0.0186 P3=0.0063 hold=0.0146 dly=16.0065 | RT esc P1=0.053 P3=0.064 FR P1=0.0106 P3=0.009 hold=0.0
+  I125 FR=0.85 rec=1.0 recRT=0.6 cls=false-r/recall- ctr=0.8338/0.947 | M1 fa=0.11 det=1.0 d=1.0 M3 fa=0.105 det=1.0 d=8.0 | FIX esc P1=0.02 P3=0.05 FR P1=0.608 P3=0.4523 hold=0.0952 dly=56.8435 | RT esc P1=0.236 P3=0.213 FR P1=0.1052 P3=0.0935 hold=0.0952
+  B05  FR=0.06 rec=0.9333 recRT=0.6667 cls=no mate/recall- ctr=0.9923/0.9512 | M1 fa=0.105 det=1.0 d=0.0 M3 fa=0.07 det=1.0 d=8.0 | FIX esc P1=0.062 P3=0.124 FR P1=0.0473 P3=0.0109 hold=0.0578 dly=32.5095 | RT esc P1=0.229 P3=0.074 FR P1=0.0103 P3=0.0092 hold=0.0149
+  B10  FR=1.0 rec=1.0 recRT=0.1333 cls=false-r/recall- ctr=0.979/0.8433 | M1 fa=0.07 det=1.0 d=0.0 M3 fa=0.08 det=1.0 d=8.0 | FIX esc P1=0.01 P3=0.043 FR P1=0.7046 P3=0.5302 hold=0.0952 dly=56.52 | RT esc P1=0.484 P3=0.417 FR P1=0.0998 P3=0.0871 hold=0.0952
+  B15  FR=1.0 rec=1.0 recRT=0.2333 cls=false-r/recall- ctr=0.9719/0.8209 | M1 fa=0.135 det=1.0 d=0.0 M3 fa=0.115 det=1.0 d=8.0 | FIX esc P1=0.016 P3=0.037 FR P1=0.7069 P3=0.5333 hold=0.0952 dly=56.915 | RT esc P1=0.442 P3=0.385 FR P1=0.1071 P3=0.092 hold=0.0952
+  B25  FR=1.0 rec=1.0 recRT=0.2 cls=false-r/recall- ctr=0.817/0.5704 | M1 fa=0.095 det=1.0 d=0.0 M3 fa=0.07 det=1.0 d=8.0 | FIX esc P1=0.018 P3=0.047 FR P1=0.7041 P3=0.5302 hold=0.0952 dly=56.345 | RT esc P1=0.459 P3=0.392 FR P1=0.1303 P3=0.119 hold=0.0952
+  A02  FR=0.0 rec=0.8333 recRT=0.8 cls=no mate/no mate ctr=0.9756/0.9513 | M1 fa=0.095 det=1.0 d=1.0 M3 fa=0.05 det=1.0 d=8.0 | FIX esc P1=0.103 P3=0.15 FR P1=0.005 P3=0.0039 hold=0.013 dly=19.1612 | RT esc P1=0.057 P3=0.037 FR P1=0.0047 P3=0.0036 hold=0.0
+  A04  FR=0.01 rec=0.9333 recRT=0.6333 cls=no mate/recall- ctr=0.9754/0.9739 | M1 fa=0.12 det=1.0 d=1.0 M3 fa=0.09 det=1.0 d=8.0 | FIX esc P1=0.061 P3=0.117 FR P1=0.0121 P3=0.0055 hold=0.0232 dly=24.2977 | RT esc P1=0.094 P3=0.07 FR P1=0.0049 P3=0.0029 hold=0.0
+  A08  FR=0.04 rec=0.9333 recRT=0.5667 cls=no mate/recall- ctr=0.9747/0.9696 | M1 fa=0.085 det=1.0 d=1.0 M3 fa=0.11 det=1.0 d=8.0 | FIX esc P1=0.05 P3=0.118 FR P1=0.034 P3=0.0083 hold=0.0384 dly=27.0893 | RT esc P1=0.145 P3=0.09 FR P1=0.0087 P3=0.0058 hold=0.0007
+  A16  FR=0.41 rec=0.9667 recRT=0.4333 cls=false-r/recall- ctr=0.9776/0.9648 | M1 fa=0.09 det=1.0 d=1.0 M3 fa=0.085 det=1.0 d=8.0 | FIX esc P1=0.042 P3=0.076 FR P1=0.2946 P3=0.1848 hold=0.0952 dly=53.015 | RT esc P1=0.307 P3=0.248 FR P1=0.0506 P3=0.0471 hold=0.0952
+  S5   FR=None rec=None recRT=None cls=-/- ctr=None/None | M1 fa=0.14 det=1.0 d=0.0 M3 fa=0.11 det=1.0 d=8.0 | FIX esc P1=0.025 P3=0.05 FR P1=0.5402 P3=0.4466 hold=0.0952 dly=55.4945 | RT esc P1=0.04 P3=0.037 FR P1=0.5344 P3=0.5316 hold=0.0006
+categories: ['pcb2']  images: 1101  manifest_pcb2.csv sha256: bfeeba904e5cc4c41c799100fca920b0fc854a2c1b0a933099721089b26e2100
+
+Downloading: "https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth" to /home/runner/.cache/torch/hub/checkpoints/wide_resnet50_2-95faca4d.pth
+
+[pcb2] memory=601 calib=100 dev_norm=100 dev_anom=30
+  256px: AUROC=0.925 recall@t=0.6667 small=0.3 ms/img=303.1292 bankMB=676.125 rssMB=2385.1523 h={'M1': 8.0, 'M2': 8.0, 'M3': 4.0, 'M4': 4.0}
+    robustness 0%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.125 /1000=1.25 win=0.0125 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.02 /1000=0.2 win=0.002
+    robustness 1%_random     M1: p=0.025 /1000=0.2475 win=0.0025 M2: p=0.3 /1000=3.2178 win=0.032 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.045 /1000=0.4455 win=0.0045
+    robustness 1%_clustered  M1: p=0.04 /1000=0.396 win=0.004 M2: p=0.36 /1000=3.7129 win=0.0375 M3: p=0.005 /1000=0.0495 win=0.0005 M4: p=0.03 /1000=0.297 win=0.003
+    robustness 5%_random     M1: p=0.26 /1000=2.5238 win=0.0265 M2: p=0.86 /1000=12.1429 win=0.1265 M3: p=0.02 /1000=0.1905 win=0.002 M4: p=0.15 /1000=1.4286 win=0.015
+    robustness 5%_clustered  M1: p=0.93 /1000=9.5238 win=0.097 M2: p=0.975 /1000=16.2381 win=0.1275 M3: p=0.22 /1000=2.0952 win=0.022 M4: p=0.455 /1000=4.381 win=0.046
+    robustness 10%_random    M1: p=0.775 /1000=9.0991 win=0.0918 M2: p=0.995 /1000=27.5225 win=0.2577 M3: p=0.14 /1000=1.2613 win=0.0127 M4: p=0.63 /1000=5.6757 win=0.0573
+    robustness 10%_clustered M1: p=1.0 /1000=21.0811 win=0.1418 M2: p=1.0 /1000=32.3423 win=0.1659 M3: p=0.985 /1000=9.3243 win=0.0941 M4: p=0.985 /1000=10.0 win=0.1009
+    robustness 20%_random    M1: p=1.0 /1000=28.88 win=0.2888 M2: p=1.0 /1000=60.68 win=0.5408 M3: p=0.935 /1000=8.64 win=0.09 M4: p=0.995 /1000=13.6 win=0.1417
+    robustness 20%_clustered M1: p=1.0 /1000=46.32 win=0.2467 M2: p=1.0 /1000=66.28 win=0.2746 M3: p=1.0 /1000=18.32 win=0.1908 M4: p=1.0 /1000=19.32 win=0.2013
+  384px: AUROC=0.945 recall@t=0.7667 small=0.4 ms/img=1074.7405 bankMB=1521.2812 rssMB=4793.6914 h={'M1': 8.0, 'M2': 8.0, 'M3': 4.0, 'M4': 4.0}
+    robustness 0%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.03 /1000=0.3 win=0.003 M3: p=0.005 /1000=0.05 win=0.0005 M4: p=0.03 /1000=0.3 win=0.003
+    robustness 1%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.28 /1000=2.8218 win=0.0285 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.02 /1000=0.198 win=0.002
+    robustness 1%_clustered  M1: p=0.01 /1000=0.099 win=0.001 M2: p=0.315 /1000=3.1683 win=0.032 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.025 /1000=0.2475 win=0.0025
+    robustness 5%_random     M1: p=0.085 /1000=0.8571 win=0.009 M2: p=0.755 /1000=11.0952 win=0.1125 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.055 /1000=0.5714 win=0.006
+    robustness 5%_clustered  M1: p=0.875 /1000=8.5714 win=0.088 M2: p=0.995 /1000=17.8571 win=0.119 M3: p=0.15 /1000=1.4286 win=0.015 M4: p=0.445 /1000=4.2381 win=0.0445
+    robustness 10%_random    M1: p=0.57 /1000=5.6757 win=0.0573 M2: p=1.0 /1000=27.9279 win=0.2691 M3: p=0.09 /1000=0.8108 win=0.0082 M4: p=0.33 /1000=3.018 win=0.0305
+    robustness 10%_clustered M1: p=1.0 /1000=19.6396 win=0.135 M2: p=1.0 /1000=38.1532 win=0.1686 M3: p=0.97 /1000=9.009 win=0.0909 M4: p=1.0 /1000=10.4505 win=0.1055
+    robustness 20%_random    M1: p=1.0 /1000=21.88 win=0.2246 M2: p=1.0 /1000=65.48 win=0.5629 M3: p=0.92 /1000=8.64 win=0.09 M4: p=0.975 /1000=11.24 win=0.1171
+    robustness 20%_clustered M1: p=1.0 /1000=42.0 win=0.2383 M2: p=1.0 /1000=76.16 win=0.2679 M3: p=1.0 /1000=17.56 win=0.1829 M4: p=1.0 /1000=19.56 win=0.2037
+  S0   FR=0.01 rec=0.7667 recRT=0.7667 cls=-/- ctr=1.0/1.0 | M1 fa=0.13 det=None d=None M3 fa=0.0 det=None d=None | FIX esc P1=0.199 P3=0.222 FR P1=0.0154 P3=0.0114 hold=0.0 dly=None | RT esc P1=0.199 P3=0.222 FR P1=0.0154 P3=0.0114 hold=0.0
+  I055 FR=0.84 rec=1.0 recRT=0.8 cls=false-r/no mate ctr=0.9837/0.985 | M1 fa=0.025 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.058 P3=0.082 FR P1=0.6007 P3=0.4497 hold=0.0952 dly=56.3075 | RT esc P1=0.169 P3=0.155 FR P1=0.0999 P3=0.0963 hold=0.0952
+  I070 FR=0.01 rec=0.8333 recRT=0.8333 cls=no mate/no mate ctr=0.9912/0.9925 | M1 fa=0.015 det=1.0 d=1.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.172 P3=0.216 FR P1=0.0154 P3=0.009 hold=0.0243 dly=29.1588 | RT esc P1=0.172 P3=0.172 FR P1=0.0154 P3=0.0146 hold=0.0
+  I085 FR=0.01 rec=0.7333 recRT=0.7333 cls=no mate/no mate ctr=0.9963/0.9964 | M1 fa=0.02 det=1.0 d=3.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.173 P3=0.211 FR P1=0.015 P3=0.0071 hold=0.0071 dly=12.5772 | RT esc P1=0.173 P3=0.211 FR P1=0.015 P3=0.0071 hold=0.0071
+  I110 FR=0.01 rec=0.8 recRT=0.8 cls=no mate/no mate ctr=0.9883/0.971 | M1 fa=0.03 det=1.0 d=5.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.145 P3=0.208 FR P1=0.0154 P3=0.0076 hold=0.0121 dly=15.252 | RT esc P1=0.143 P3=0.147 FR P1=0.0154 P3=0.0146 hold=0.0
+  I125 FR=0.04 rec=0.9333 recRT=0.8333 cls=no mate/no mate ctr=0.9518/0.9086 | M1 fa=0.02 det=1.0 d=1.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.093 P3=0.154 FR P1=0.0367 P3=0.0126 hold=0.0496 dly=33.9731 | RT esc P1=0.147 P3=0.1 FR P1=0.0241 P3=0.0237 hold=0.0136
+  B05  FR=0.04 rec=0.8 recRT=0.7 cls=no mate/no mate ctr=1.0429/1.0997 | M1 fa=0.03 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.181 P3=0.222 FR P1=0.0352 P3=0.0113 hold=0.0425 dly=31.9372 | RT esc P1=0.241 P3=0.17 FR P1=0.024 P3=0.0237 hold=0.0109
+  B10  FR=1.0 rec=1.0 recRT=0.4 cls=false-r/recall- ctr=1.048/1.2381 | M1 fa=0.025 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.043 P3=0.07 FR P1=0.7083 P3=0.5348 hold=0.0952 dly=55.865 | RT esc P1=0.387 P3=0.333 FR P1=0.1284 P3=0.1234 hold=0.0952
+  B15  FR=1.0 rec=1.0 recRT=0.1333 cls=false-r/recall- ctr=0.9427/1.0548 | M1 fa=0.025 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.05 P3=0.075 FR P1=0.7103 P3=0.536 hold=0.0952 dly=55.925 | RT esc P1=0.514 P3=0.433 FR P1=0.115 P3=0.1095 hold=0.0952
+  B25  FR=1.0 rec=1.0 recRT=0.1 cls=false-r/recall- ctr=0.723/0.8979 | M1 fa=0.04 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.055 P3=0.079 FR P1=0.7109 P3=0.5369 hold=0.0952 dly=55.87 | RT esc P1=0.528 P3=0.448 FR P1=0.1224 P3=0.1171 hold=0.0952
+  A02  FR=0.01 rec=0.8333 recRT=0.7 cls=no mate/no mate ctr=1.0037/1.02 | M1 fa=0.02 det=1.0 d=1.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.145 P3=0.211 FR P1=0.0154 P3=0.0088 hold=0.0195 dly=22.7457 | RT esc P1=0.198 P3=0.159 FR P1=0.0152 P3=0.0143 hold=0.0006
+  A04  FR=0.02 rec=0.7667 recRT=0.6667 cls=no mate/recall- ctr=1.0033/1.0319 | M1 fa=0.01 det=1.0 d=1.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.183 P3=0.228 FR P1=0.0219 P3=0.0097 hold=0.0241 dly=25.2032 | RT esc P1=0.227 P3=0.199 FR P1=0.0161 P3=0.0144 hold=0.0
+  A08  FR=0.05 rec=0.8 recRT=0.6667 cls=no mate/recall- ctr=1.0021/1.0115 | M1 fa=0.025 det=1.0 d=1.0 M3 fa=0.01 det=1.0 d=8.0 | FIX esc P1=0.166 P3=0.224 FR P1=0.0427 P3=0.0139 hold=0.0448 dly=30.5505 | RT esc P1=0.229 P3=0.171 FR P1=0.0248 P3=0.0243 hold=0.0099
+  A16  FR=0.58 rec=0.9333 recRT=0.3333 cls=false-r/recall- ctr=0.996/1.0058 | M1 fa=0.015 det=1.0 d=0.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.075 P3=0.104 FR P1=0.4151 P3=0.2916 hold=0.0952 dly=54.7835 | RT esc P1=0.418 P3=0.329 FR P1=0.0808 P3=0.0795 hold=0.0952
+  S5   FR=None rec=None recRT=None cls=-/- ctr=None/None | M1 fa=0.05 det=1.0 d=0.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.088 P3=0.099 FR P1=0.5387 P3=0.4476 hold=0.0952 dly=55.392 | RT esc P1=0.098 P3=0.083 FR P1=0.5375 P3=0.5353 hold=0.0004
+categories: ['pcb3']  images: 1106  manifest_pcb3.csv sha256: 65b4172b83cee45d42a560ab373fc38cecbd79c9ceb6a68426f72b3ea85e54c0
+
+Downloading: "https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth" to /home/runner/.cache/torch/hub/checkpoints/wide_resnet50_2-95faca4d.pth
+
+[pcb3] memory=604 calib=100 dev_norm=101 dev_anom=30
+  256px: AUROC=0.8766 recall@t=0.5 small=0.2727 ms/img=348.1653 bankMB=566.25 rssMB=2183.2578 h={'M1': 8.0, 'M2': 8.0, 'M3': 3.0, 'M4': 4.0}
+    robustness 0%_random     M1: p=0.225 /1000=2.2277 win=0.0225 M2: p=0.015 /1000=0.1485 win=0.0015 M3: p=0.36 /1000=3.7129 win=0.0375 M4: p=0.045 /1000=0.4455 win=0.0045
+    robustness 1%_random     M1: p=0.38 /1000=3.9706 win=0.0405 M2: p=0.165 /1000=1.6667 win=0.017 M3: p=0.45 /1000=4.6078 win=0.047 M4: p=0.035 /1000=0.3431 win=0.0035
+    robustness 1%_clustered  M1: p=0.37 /1000=3.9216 win=0.04 M2: p=0.18 /1000=1.8137 win=0.0185 M3: p=0.405 /1000=4.0686 win=0.0415 M4: p=0.04 /1000=0.3922 win=0.004
+    robustness 5%_random     M1: p=0.76 /1000=9.7642 win=0.1035 M2: p=0.675 /1000=8.066 win=0.0835 M3: p=0.675 /1000=7.1698 win=0.076 M4: p=0.12 /1000=1.1321 win=0.012
+    robustness 5%_clustered  M1: p=0.97 /1000=13.6792 win=0.1245 M2: p=0.915 /1000=12.2642 win=0.1005 M3: p=0.825 /1000=9.5755 win=0.1015 M4: p=0.375 /1000=3.5849 win=0.038
+    robustness 10%_random    M1: p=0.985 /1000=19.5536 win=0.1945 M2: p=0.975 /1000=21.1607 win=0.2064 M3: p=0.95 /1000=11.25 win=0.1145 M4: p=0.515 /1000=4.5982 win=0.0468
+    robustness 10%_clustered M1: p=1.0 /1000=25.8929 win=0.1695 M2: p=1.0 /1000=26.25 win=0.15 M3: p=1.0 /1000=13.7054 win=0.1395 M4: p=0.925 /1000=8.8839 win=0.0905
+    robustness 20%_random    M1: p=1.0 /1000=44.0079 win=0.42 M2: p=1.0 /1000=47.1032 win=0.4346 M3: p=1.0 /1000=22.2222 win=0.2333 M4: p=0.985 /1000=10.873 win=0.1142
+    robustness 20%_clustered M1: p=1.0 /1000=50.6349 win=0.2675 M2: p=1.0 /1000=53.254 win=0.2554 M3: p=1.0 /1000=23.4524 win=0.2462 M4: p=1.0 /1000=17.1429 win=0.18
+  384px: AUROC=0.9221 recall@t=0.6 small=0.3 ms/img=1426.7329 bankMB=1274.0625 rssMB=4163.8828 h={'M1': 8.0, 'M2': 8.0, 'M3': 4.0, 'M4': 4.0}
+    robustness 0%_random     M1: p=0.0 /1000=0.0 win=0.0 M2: p=0.115 /1000=1.1386 win=0.0115 M3: p=0.005 /1000=0.0495 win=0.0005 M4: p=0.08 /1000=0.7921 win=0.008
+    robustness 1%_random     M1: p=0.01 /1000=0.098 win=0.001 M2: p=0.35 /1000=3.5294 win=0.0355 M3: p=0.01 /1000=0.098 win=0.001 M4: p=0.1 /1000=0.9804 win=0.01
+    robustness 1%_clustered  M1: p=0.035 /1000=0.3431 win=0.0035 M2: p=0.37 /1000=3.8235 win=0.039 M3: p=0.015 /1000=0.1471 win=0.0015 M4: p=0.085 /1000=0.8333 win=0.0085
+    robustness 5%_random     M1: p=0.23 /1000=2.3113 win=0.0245 M2: p=0.915 /1000=16.4151 win=0.167 M3: p=0.05 /1000=0.4717 win=0.005 M4: p=0.295 /1000=2.783 win=0.0295
+    robustness 5%_clustered  M1: p=0.705 /1000=6.9811 win=0.071 M2: p=0.99 /1000=17.5 win=0.132 M3: p=0.2 /1000=1.8868 win=0.02 M4: p=0.565 /1000=5.3774 win=0.057
+    robustness 10%_random    M1: p=0.73 /1000=8.125 win=0.0818 M2: p=1.0 /1000=34.1518 win=0.3218 M3: p=0.345 /1000=3.0804 win=0.0314 M4: p=0.63 /1000=6.2054 win=0.0632
+    robustness 10%_clustered M1: p=1.0 /1000=17.4107 win=0.1277 M2: p=1.0 /1000=35.8482 win=0.1777 M3: p=0.885 /1000=8.125 win=0.0827 M4: p=1.0 /1000=11.0268 win=0.1123
+    robustness 20%_random    M1: p=1.0 /1000=22.9365 win=0.2354 M2: p=1.0 /1000=69.6429 win=0.5979 M3: p=0.99 /1000=9.5238 win=0.1 M4: p=0.995 /1000=14.7222 win=0.1546
+    robustness 20%_clustered M1: p=1.0 /1000=37.6984 win=0.24 M2: p=1.0 /1000=70.4365 win=0.2675 M3: p=1.0 /1000=15.1587 win=0.1592 M4: p=1.0 /1000=20.5556 win=0.2158
+  S0   FR=0.0099 rec=0.6 recRT=0.6 cls=-/- ctr=1.0/1.0 | M1 fa=0.25 det=None d=None M3 fa=0.06 det=None d=None | FIX esc P1=0.314 P3=0.306 FR P1=0.0149 P3=0.014 hold=0.0002 dly=8.75 | RT esc P1=0.314 P3=0.306 FR P1=0.0149 P3=0.014 hold=0.0002
+  I055 FR=0.5545 rec=0.9667 recRT=0.7 cls=false-r/no mate ctr=0.9832/0.9847 | M1 fa=0.055 det=1.0 d=0.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.059 P3=0.111 FR P1=0.3988 P3=0.2953 hold=0.0943 dly=58.7845 | RT esc P1=0.218 P3=0.203 FR P1=0.0779 P3=0.0774 hold=0.0943
+  I070 FR=0.0891 rec=0.7333 recRT=0.7333 cls=no mate/no mate ctr=0.991/0.9925 | M1 fa=0.06 det=1.0 d=1.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.218 P3=0.275 FR P1=0.072 P3=0.0172 hold=0.0663 dly=33.3101 | RT esc P1=0.219 P3=0.227 FR P1=0.0348 P3=0.0349 hold=0.0291
+  I085 FR=0.0198 rec=0.6667 recRT=0.6667 cls=no mate/no mate ctr=0.9964/0.9974 | M1 fa=0.035 det=1.0 d=3.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.261 P3=0.327 FR P1=0.0219 P3=0.009 hold=0.0204 dly=23.9583 | RT esc P1=0.261 P3=0.327 FR P1=0.0219 P3=0.009 hold=0.0204
+  I110 FR=0.0099 rec=0.6667 recRT=0.6333 cls=no mate/no mate ctr=1.002/1.0047 | M1 fa=0.07 det=1.0 d=7.0 M3 fa=0.0 det=1.0 d=18.0 | FIX esc P1=0.24 P3=0.308 FR P1=0.015 P3=0.0089 hold=0.0158 dly=22.2836 | RT esc P1=0.256 P3=0.269 FR P1=0.015 P3=0.0145 hold=0.0003
+  I125 FR=0.0792 rec=0.7333 recRT=0.7 cls=no mate/no mate ctr=1.0164/1.0322 | M1 fa=0.055 det=1.0 d=1.0 M3 fa=0.01 det=1.0 d=8.0 | FIX esc P1=0.218 P3=0.281 FR P1=0.065 P3=0.0181 hold=0.0609 dly=32.4531 | RT esc P1=0.244 P3=0.23 FR P1=0.0297 P3=0.0297 hold=0.0299
+  B05  FR=0.0594 rec=0.7333 recRT=0.7 cls=no mate/no mate ctr=1.0687/1.1046 | M1 fa=0.045 det=1.0 d=1.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.213 P3=0.292 FR P1=0.0491 P3=0.0139 hold=0.0547 dly=34.1424 | RT esc P1=0.236 P3=0.243 FR P1=0.0313 P3=0.0313 hold=0.0174
+  B10  FR=1.0 rec=1.0 recRT=0.3667 cls=false-r/recall- ctr=1.031/1.1724 | M1 fa=0.04 det=1.0 d=0.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.05 P3=0.101 FR P1=0.7129 P3=0.5561 hold=0.0943 dly=58.7 | RT esc P1=0.412 P3=0.374 FR P1=0.1017 P3=0.096 hold=0.0943
+  B15  FR=1.0 rec=1.0 recRT=0.1333 cls=false-r/recall- ctr=0.9101/1.111 | M1 fa=0.055 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.051 P3=0.094 FR P1=0.7134 P3=0.5588 hold=0.0943 dly=58.94 | RT esc P1=0.531 P3=0.471 FR P1=0.1016 P3=0.0966 hold=0.0943
+  B25  FR=1.0 rec=1.0 recRT=0.0333 cls=false-r/recall- ctr=0.8157/1.0024 | M1 fa=0.045 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.046 P3=0.085 FR P1=0.7138 P3=0.5569 hold=0.0943 dly=58.67 | RT esc P1=0.613 P3=0.549 FR P1=0.1096 P3=0.1043 hold=0.0943
+  A02  FR=0.0099 rec=0.6667 recRT=0.6667 cls=no mate/no mate ctr=1.0228/1.0357 | M1 fa=0.08 det=1.0 d=3.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.235 P3=0.283 FR P1=0.0152 P3=0.0081 hold=0.0192 dly=24.6511 | RT esc P1=0.235 P3=0.283 FR P1=0.0152 P3=0.0081 hold=0.0192
+  A04  FR=0.0198 rec=0.7667 recRT=0.7333 cls=no mate/no mate ctr=1.0096/1.0199 | M1 fa=0.055 det=1.0 d=2.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.199 P3=0.256 FR P1=0.0218 P3=0.0088 hold=0.0258 dly=26.9489 | RT esc P1=0.222 P3=0.218 FR P1=0.0218 P3=0.0211 hold=0.0009
+  A08  FR=0.0693 rec=0.7333 recRT=0.7 cls=no mate/no mate ctr=1.0128/1.035 | M1 fa=0.055 det=1.0 d=1.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.228 P3=0.309 FR P1=0.0575 P3=0.0148 hold=0.0532 dly=31.2323 | RT esc P1=0.244 P3=0.257 FR P1=0.0382 P3=0.0378 hold=0.0156
+  A16  FR=0.8911 rec=0.9333 recRT=0.2667 cls=false-r/recall- ctr=1.012/1.0192 | M1 fa=0.075 det=1.0 d=1.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.059 P3=0.128 FR P1=0.6397 P3=0.4932 hold=0.0943 dly=58.7295 | RT esc P1=0.453 P3=0.425 FR P1=0.1168 P3=0.1124 hold=0.0943
+  S5   FR=None rec=None recRT=None cls=-/- ctr=None/None | M1 fa=0.07 det=1.0 d=1.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.078 P3=0.127 FR P1=0.5469 P3=0.4559 hold=0.0943 dly=56.667 | RT esc P1=0.079 P3=0.111 FR P1=0.5448 P3=0.5435 hold=0.0015
+categories: ['pcb4']  images: 1105  manifest_pcb4.csv sha256: 4dc60c38d208b51c74f6a9251f94ea5cc9a40f90cc0305146c4711b0f3f1522b
+
+Downloading: "https://download.pytorch.org/models/wide_resnet50_2-95faca4d.pth" to /home/runner/.cache/torch/hub/checkpoints/wide_resnet50_2-95faca4d.pth
+
+[pcb4] memory=603 calib=101 dev_norm=100 dev_anom=30
+  256px: AUROC=0.992 recall@t=0.9 small=0.9 ms/img=403.5195 bankMB=734.9062 rssMB=2626.25 h={'M1': 6.0, 'M2': 8.0, 'M3': 3.0, 'M4': 4.0}
+    robustness 0%_random     M1: p=0.01 /1000=0.1 win=0.001 M2: p=0.005 /1000=0.05 win=0.0005 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.01 /1000=0.1 win=0.001
+    robustness 1%_random     M1: p=0.025 /1000=0.2475 win=0.0025 M2: p=0.085 /1000=0.8911 win=0.009 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.005 /1000=0.0495 win=0.0005
+    robustness 1%_clustered  M1: p=0.015 /1000=0.1485 win=0.0015 M2: p=0.05 /1000=0.495 win=0.005 M3: p=0.0 /1000=0.0 win=0.0 M4: p=0.005 /1000=0.0495 win=0.0005
+    robustness 5%_random     M1: p=0.08 /1000=0.7619 win=0.008 M2: p=0.55 /1000=6.2381 win=0.0645 M3: p=0.005 /1000=0.0476 win=0.0005 M4: p=0.01 /1000=0.0952 win=0.001
+    robustness 5%_clustered  M1: p=0.465 /1000=4.5714 win=0.0475 M2: p=1.0 /1000=16.0 win=0.1225 M3: p=0.015 /1000=0.1429 win=0.0015 M4: p=0.48 /1000=4.5714 win=0.048
+    robustness 10%_random    M1: p=0.305 /1000=2.8378 win=0.0286 M2: p=0.955 /1000=19.0991 win=0.1877 M3: p=0.035 /1000=0.3153 win=0.0032 M4: p=0.085 /1000=0.7658 win=0.0077
+    robustness 10%_clustered M1: p=1.0 /1000=13.1982 win=0.1145 M2: p=1.0 /1000=34.6847 win=0.1595 M3: p=0.655 /1000=5.9009 win=0.0595 M4: p=1.0 /1000=10.5856 win=0.1068
+    robustness 20%_random    M1: p=0.77 /1000=8.6 win=0.0887 M2: p=1.0 /1000=53.28 win=0.4917 M3: p=0.39 /1000=3.12 win=0.0325 M4: p=0.8 /1000=8.16 win=0.085
+    robustness 20%_clustered M1: p=1.0 /1000=29.24 win=0.2246 M2: p=1.0 /1000=71.92 win=0.2633 M3: p=1.0 /1000=12.04 win=0.1254 M4: p=1.0 /1000=20.92 win=0.2179
+  384px: AUROC=0.998 recall@t=0.9667 small=0.9 ms/img=1458.9726 bankMB=1653.5391 rssMB=5246.4844 h={'M1': 8.0, 'M2': 8.0, 'M3': 4.0, 'M4': 4.0}
+    robustness 0%_random     M1: p=0.36 /1000=3.75 win=0.0375 M2: p=0.005 /1000=0.05 win=0.0005 M3: p=0.015 /1000=0.15 win=0.0015 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 1%_random     M1: p=0.335 /1000=3.3663 win=0.034 M2: p=0.145 /1000=1.4356 win=0.0145 M3: p=0.02 /1000=0.198 win=0.002 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 1%_clustered  M1: p=0.35 /1000=3.6139 win=0.0365 M2: p=0.15 /1000=1.4851 win=0.015 M3: p=0.015 /1000=0.1485 win=0.0015 M4: p=0.0 /1000=0.0 win=0.0
+    robustness 5%_random     M1: p=0.395 /1000=3.9524 win=0.0415 M2: p=0.88 /1000=12.2381 win=0.1265 M3: p=0.025 /1000=0.2381 win=0.0025 M4: p=0.015 /1000=0.1429 win=0.0015
+    robustness 5%_clustered  M1: p=0.435 /1000=4.4286 win=0.0465 M2: p=1.0 /1000=20.2857 win=0.1275 M3: p=0.035 /1000=0.3333 win=0.0035 M4: p=0.595 /1000=5.6667 win=0.0595
+    robustness 10%_random    M1: p=0.405 /1000=3.8288 win=0.0386 M2: p=1.0 /1000=33.3333 win=0.3155 M3: p=0.055 /1000=0.4955 win=0.005 M4: p=0.1 /1000=0.9009 win=0.0091
+    robustness 10%_clustered M1: p=0.695 /1000=7.5676 win=0.0755 M2: p=1.0 /1000=45.2252 win=0.1686 M3: p=0.245 /1000=2.2072 win=0.0223 M4: p=1.0 /1000=11.3063 win=0.1141
+    robustness 20%_random    M1: p=0.615 /1000=5.64 win=0.0583 M2: p=1.0 /1000=79.64 win=0.6704 M3: p=0.405 /1000=3.28 win=0.0342 M4: p=0.91 /1000=9.52 win=0.0992
+    robustness 20%_clustered M1: p=1.0 /1000=13.88 win=0.1433 M2: p=1.0 /1000=93.84 win=0.2721 M3: p=0.995 /1000=8.32 win=0.0867 M4: p=1.0 /1000=21.32 win=0.2221
+  S0   FR=0.01 rec=0.9667 recRT=0.9667 cls=-/- ctr=1.0/1.0 | M1 fa=0.36 det=None d=None M3 fa=0.01 det=None d=None | FIX esc P1=0.004 P3=0.003 FR P1=0.0154 P3=0.0132 hold=0.0 dly=None | RT esc P1=0.004 P3=0.003 FR P1=0.0154 P3=0.0132 hold=0.0
+  I055 FR=0.09 rec=1.0 recRT=1.0 cls=no mate/no mate ctr=0.9864/0.9851 | M1 fa=0.085 det=1.0 d=1.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.0 P3=0.06 FR P1=0.074 P3=0.0187 hold=0.0791 dly=35.3971 | RT esc P1=0.0 P3=0.001 FR P1=0.0358 P3=0.0359 hold=0.0339
+  I070 FR=0.02 rec=1.0 recRT=0.9667 cls=no mate/no mate ctr=0.9936/0.993 | M1 fa=0.065 det=1.0 d=3.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.002 P3=0.07 FR P1=0.0226 P3=0.0097 hold=0.0232 dly=21.9037 | RT esc P1=0.014 P3=0.004 FR P1=0.0107 P3=0.0102 hold=0.0039
+  I085 FR=0.01 rec=0.9667 recRT=0.9667 cls=no mate/no mate ctr=0.9965/0.9951 | M1 fa=0.055 det=1.0 d=17.0 M3 fa=0.0 det=1.0 d=28.0 | FIX esc P1=0.008 P3=0.04 FR P1=0.0154 P3=0.0106 hold=0.0063 dly=12.303 | RT esc P1=0.008 P3=0.006 FR P1=0.0154 P3=0.0142 hold=0.0
+  I110 FR=0.01 rec=0.9667 recRT=0.9667 cls=no mate/no mate ctr=1.0026/1.0024 | M1 fa=0.07 det=0.99 d=22.5 M3 fa=0.0 det=0.89 d=38.0 | FIX esc P1=0.013 P3=0.032 FR P1=0.0154 P3=0.0118 hold=0.0058 dly=13.6116 | RT esc P1=0.009 P3=0.005 FR P1=0.0154 P3=0.0142 hold=0.0
+  I125 FR=0.07 rec=1.0 recRT=0.9667 cls=no mate/no mate ctr=1.0118/1.0111 | M1 fa=0.08 det=1.0 d=4.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.0 P3=0.046 FR P1=0.0582 P3=0.016 hold=0.0545 dly=28.1774 | RT esc P1=0.012 P3=0.003 FR P1=0.0211 P3=0.0205 hold=0.0198
+  B05  FR=0.06 rec=1.0 recRT=0.9333 cls=no mate/no mate ctr=1.0491/0.9449 | M1 fa=0.07 det=1.0 d=1.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.002 P3=0.067 FR P1=0.051 P3=0.014 hold=0.0552 dly=30.5332 | RT esc P1=0.031 P3=0.007 FR P1=0.0202 P3=0.0198 hold=0.0163
+  B10  FR=1.0 rec=1.0 recRT=0.4333 cls=false-r/recall- ctr=1.1018/0.942 | M1 fa=0.085 det=1.0 d=0.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.003 P3=0.02 FR P1=0.71 P3=0.5484 hold=0.0952 dly=57.16 | RT esc P1=0.27 P3=0.232 FR P1=0.104 P3=0.0979 hold=0.0952
+  B15  FR=1.0 rec=1.0 recRT=0.1667 cls=false-r/recall- ctr=1.1414/0.9188 | M1 fa=0.1 det=1.0 d=0.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.001 P3=0.025 FR P1=0.7107 P3=0.5485 hold=0.0952 dly=57.235 | RT esc P1=0.435 P3=0.351 FR P1=0.123 P3=0.1171 hold=0.0952
+  B25  FR=1.0 rec=1.0 recRT=0.0667 cls=false-r/recall- ctr=1.1746/0.8236 | M1 fa=0.095 det=1.0 d=0.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.0 P3=0.026 FR P1=0.7097 P3=0.5469 hold=0.0952 dly=57.055 | RT esc P1=0.524 P3=0.44 FR P1=0.1043 P3=0.0984 hold=0.0952
+  A02  FR=0.02 rec=0.9667 recRT=0.9667 cls=no mate/no mate ctr=1.0253/0.9858 | M1 fa=0.095 det=1.0 d=2.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.021 P3=0.077 FR P1=0.0221 P3=0.0084 hold=0.0202 dly=19.9788 | RT esc P1=0.021 P3=0.077 FR P1=0.0221 P3=0.0084 hold=0.0202
+  A04  FR=0.03 rec=0.9667 recRT=0.9667 cls=no mate/no mate ctr=1.0108/0.9726 | M1 fa=0.09 det=1.0 d=2.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.014 P3=0.072 FR P1=0.03 P3=0.0103 hold=0.0297 dly=23.9454 | RT esc P1=0.015 P3=0.015 FR P1=0.0232 P3=0.0224 hold=0.0035
+  A08  FR=0.06 rec=1.0 recRT=1.0 cls=no mate/no mate ctr=1.0193/0.9626 | M1 fa=0.13 det=1.0 d=2.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.001 P3=0.059 FR P1=0.0507 P3=0.0141 hold=0.0443 dly=25.1161 | RT esc P1=0.001 P3=0.059 FR P1=0.0507 P3=0.0141 hold=0.0443
+  A16  FR=0.09 rec=1.0 recRT=0.7 cls=no mate/recall- ctr=1.0195/0.9496 | M1 fa=0.13 det=1.0 d=2.0 M3 fa=0.005 det=1.0 d=8.0 | FIX esc P1=0.003 P3=0.063 FR P1=0.0707 P3=0.0175 hold=0.0735 dly=33.9223 | RT esc P1=0.11 P3=0.016 FR P1=0.028 P3=0.0266 hold=0.0148
+  S5   FR=None rec=None recRT=None cls=-/- ctr=None/None | M1 fa=0.08 det=1.0 d=1.0 M3 fa=0.0 det=1.0 d=8.0 | FIX esc P1=0.001 P3=0.018 FR P1=0.542 P3=0.4404 hold=0.0952 dly=54.472 | RT esc P1=0.002 P3=0.001 FR P1=0.5371 P3=0.5353 hold=0.0001
