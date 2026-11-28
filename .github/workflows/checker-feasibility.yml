@@ -1,0 +1,46 @@
+name: Checking-the-checker feasibility (dev data only)
+
+# Feasibility study for paper 2. Uses development and calibration images only.
+# Held-out evaluation images are listed and hashed in the manifest but never scored.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "research/checking-the-checker/feasibility.py"
+      - "research/checking-the-checker/requirements.txt"
+      - ".github/workflows/checker-feasibility.yml"
+
+jobs:
+  feasibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages (CPU build of PyTorch)
+        working-directory: research/checking-the-checker
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 torchvision==0.29.2 \
+            || pip install torch==2.15.0 torchvision==0.29.2
+          pip install -r requirements.txt
+      - name: Download VisA from Amazon's official open-data bucket (CC BY 4.0)
+        working-directory: research/checking-the-checker
+        run: |
+          mkdir -p data out
+          curl -sSfL -o data/VisA.tar https://amazon-visual-anomaly.s3.us-west-2.amazonaws.com/VisA_20220922.tar
+          sha256sum data/VisA.tar | tee out/visa_tar_sha256.txt
+          tar -xf data/VisA.tar -C data
+          rm data/VisA.tar
+          ls data
+      - name: Run feasibility study
+        working-directory: research/checking-the-checker
+        run: |
+          D=$(find data -maxdepth 2 -type d -name candle -printf '%h\n' | head -1)
+          echo "VisA root: $D"
+          VISA_DIR="$D" OUT_DIR=out python3 feasibility.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checker-feasibility
+          path: research/checking-the-checker/out/
